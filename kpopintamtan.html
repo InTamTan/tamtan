@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>In Tam Tân - Báo Giá In Ấn Ấn Phẩm KPOP & Event Idol</title>
+    <title>In Tam Tân - Báo Giá In Ấn Ấn Phẩm KPOP &amp; Event Idol</title>
     <link rel="icon" type="image/png" sizes="192x192" href="images/logo-192.png" />
     <link rel="apple-touch-icon" href="images/logo-192.png" />
     <meta name="format-detection" content="telephone=no">
@@ -16,16 +16,22 @@
     <meta name="description" content="Bảng báo giá dịch vụ in ấn phẩm KPOP, Fandom, Event Idol: Cup Holder, PhotoCard, Poster, Sticker, PhotoStrip, Standee Chibi tại In Tam Tân Hà Nội." />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="In Tam Tân - Báo Giá In Ấn Ấn Phẩm KPOP & Event Idol" />
+    <meta property="og:title" content="In Tam Tân - Báo Giá In Ấn Ấn Phẩm KPOP &amp; Event Idol" />
     <meta property="og:description" content="Bảng báo giá dịch vụ in ấn phẩm KPOP, Fandom, Event Idol: Cup Holder, PhotoCard, Poster, Sticker, PhotoStrip, Standee Chibi tại In Tam Tân Hà Nội." />
     <meta property="og:url" content="https://intamtan.net/kpopintamtan.html" />
     <meta property="og:image" content="https://intamtan.net/images/logo-192.png?v=3" />
     <link rel="canonical" href="https://intamtan.net/kpopintamtan.html" />
     <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f59e0b">
 
-    <!-- Fonts & CSS Dùng Chung -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Fonts: Playfair Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <!-- EmailJS & FontAwesome -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Google Tag Manager -->
@@ -70,112 +76,347 @@
     </script>
 
     <style>
-        /* CSS BẢNG BÁO GIÁ KPOP GLASSMORPHISM */
-        .price-table-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            overflow: hidden;
-            margin-bottom: 35px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+        /* ==================== BÁO GIÁ IN ẤN PHẤM KPOP LUXURY STYLES ==================== */
+        .kpop-hero-section {
+            position: relative;
+            padding: 132px 24px 54px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background:
+                radial-gradient(circle at 14% 24%, rgba(255, 200, 130, 0.34) 0%, transparent 48%),
+                radial-gradient(circle at 86% 22%, rgba(244, 114, 182, 0.2) 0%, transparent 45%),
+                var(--bg-color);
         }
 
-        .price-table-header {
-            background: linear-gradient(135deg, #ff2d55, #ff3b30);
-            color: #ffffff;
-            padding: 16px 24px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: flex;
+        .kpop-breadcrumb {
+            display: inline-flex;
             align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .kpop-breadcrumb a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .kpop-hero-section h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1.14;
+            color: var(--text-main);
+            max-width: 840px;
+            margin-bottom: 14px;
+        }
+
+        .kpop-hero-section h1 span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .kpop-hero-section p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 680px;
+            line-height: 1.68;
+            margin-bottom: 24px;
+        }
+
+        .kpop-quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 10px;
         }
 
-        .custom-glass-table {
+        .kpop-main-wrap {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 16px 24px 60px;
+        }
+
+        .kpop-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 920px) {
+            .kpop-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* KHUNG BẢNG GIÁ LUXURY */
+        .kpop-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kpop-card.full-width {
+            margin-bottom: 32px;
+        }
+
+        .kpop-card-head {
+            background: linear-gradient(135deg, #27272a, #18181b);
+            color: #ffffff;
+            padding: 18px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .kpop-card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .kpop-card-title i {
+            color: #fbbf24;
+            font-size: 1.05rem;
+        }
+
+        .kpop-card-tag {
+            font-size: 0.76rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .kpop-sub-note {
+            padding: 12px 22px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-style: italic;
+            background: var(--ios-glass);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .kpop-table-scroll {
+            overflow-x: auto;
+            flex: 1;
+        }
+
+        .kpop-table {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
         }
 
-        .custom-glass-table th, .custom-glass-table td {
-            padding: 14px 18px;
+        .kpop-table th {
+            background: var(--ios-glass);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--card-border);
+            white-space: nowrap;
+        }
+
+        .kpop-table td {
+            padding: 13px 16px;
             border-bottom: 1px solid var(--card-border);
             font-size: 0.9rem;
+            color: var(--text-muted);
         }
 
-        .custom-glass-table th {
-            background: rgba(255, 45, 85, 0.08);
+        .kpop-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .kpop-table tbody tr:hover {
+            background: rgba(245, 158, 11, 0.04);
+        }
+
+        .kpop-table .col-center {
+            text-align: center;
+        }
+
+        .kpop-table .col-bold {
             color: var(--text-main);
-            font-weight: 800;
+            font-weight: 700;
         }
 
-        .custom-glass-table td {
+        .kpop-table .row-highlight {
+            background: rgba(245, 158, 11, 0.07);
+        }
+
+        .kpop-table .row-highlight .col-bold {
+            color: var(--accent-gold);
+        }
+
+        .price-highlight {
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .kpop-card-foot {
+            padding: 13px 22px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            background: var(--ios-glass);
+        }
+
+        .kpop-card-foot strong {
             color: var(--text-main);
-            font-weight: 600;
         }
 
-        .custom-glass-table tbody tr:hover {
-            background: rgba(255, 45, 85, 0.04);
+        .kpop-card-foot.urgent {
+            color: var(--accent-gold);
+            font-weight: 700;
         }
 
-        .price-red {
-            color: var(--accent-red);
-            font-weight: 800;
+        /* DANH SÁCH THÔNG SỐ DẠNG PILL */
+        .kpop-spec-body {
+            padding: 18px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
         }
 
-        .price-blue {
-            color: #0088ff;
-            font-weight: 800;
+        .kpop-group-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-gold);
+            margin-top: 4px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--card-border);
         }
 
-        .kpop-badge {
-            background: linear-gradient(135deg, #ff2d55, #e0004d);
-            color: #ffffff;
+        .kpop-spec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: var(--ios-glass);
+            border: 1px solid var(--card-border);
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        .kpop-pill-price {
             padding: 4px 12px;
-            border-radius: 20px;
+            border-radius: 999px;
+            background: var(--accent-dark);
+            color: var(--accent-dark-text);
             font-size: 0.8rem;
             font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .kpop-pill-price.gold {
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* KHỐI LƯU Ý GIA CÔNG ĐẶC BIỆT */
+        .kpop-notice-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 20px 24px;
+            margin-bottom: 34px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.68;
+        }
+
+        .kpop-notice-box strong {
+            color: var(--accent-gold);
+        }
+
+        /* BANNER CTA CUỐI TRANG */
+        .kpop-cta-banner {
+            background: linear-gradient(145deg, #27272a, #18181b);
+            color: #f8fafc;
+            border-radius: 28px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .kpop-cta-banner h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 2.6vw, 2rem);
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .kpop-cta-banner p {
+            color: rgba(248, 250, 252, 0.8);
+            font-size: 0.94rem;
+            max-width: 640px;
+            margin: 0 auto 24px;
+            line-height: 1.65;
+        }
+
+        .kpop-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .btn-gold-solid {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #18181b;
+            font-weight: 700;
+        }
+
+        .btn-gold-solid:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(245, 158, 11, 0.35);
         }
     </style>
 </head>
 
 <body class="light-mode">
 
-    <!-- HEADER NAVIGATION CHUẨN IOS 26 -->
-    <header>
+    <!-- HEADER NAVIGATION NỔI DẠNG KÍNH MỜ -->
+    <header id="mainHeader">
         <a href="/" class="logo">
             <img src="images/logo-192.png?v=3" alt="In Tam Tân Logo" class="logo-img" onerror="this.style.display='none'">
-            <span>IN TAM TÂN</span>
+            <span>In Tam Tân</span>
         </a>
 
         <nav class="nav-container">
             <ul class="nav-links">
-                <!-- 1. TRANG CHỦ -->
-                <li class="nav-item">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="/">TRANG CHỦ</a>
-                    </div>
-                </li>
+                <li class="nav-item"><a href="/">Trang chủ</a></li>
+                <li class="nav-item"><a href="lienheintamtan.html">Liên hệ</a></li>
 
-                <!-- 2. LIÊN HỆ -->
-                <li class="nav-item">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#contact">LIÊN HỆ</a>
-                    </div>
-                </li>
-
-                <!-- 3. GIỚI THIỆU -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">GIỚI THIỆU ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Giới thiệu <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="gioithieuintamtan.html">Giới Thiệu Chung <span class="badge">Tam Tân</span></a></li>
                         <li><a href="topcongtyintamtan.html">Top Công Ty Uy Tín <span class="badge">Tam Tân</span></a></li>
@@ -186,12 +427,8 @@
                     </ul>
                 </li>
 
-                <!-- 4. DANH MỤC SẢN PHẨM -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">DANH MỤC SẢN PHẨM ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Sản phẩm <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-submenu">
                             <a href="danhmucintamtan.html" class="submenu-toggle">In Nhanh Văn Phòng ▸</a>
@@ -246,12 +483,8 @@
                     </ul>
                 </li>
 
-                <!-- 5. MẪU HÀNG -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">MẪU HÀNG ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Mẫu hàng <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="giacuonnhuaintamtan.html">Giá Cuốn Tam Tân <span class="badge">Tam Tân</span></a></li>
                         <li><a href="giachuxintamtan.html">Giá Chữ X Tam Tân <span class="badge">Tam Tân</span></a></li>
@@ -264,12 +497,8 @@
                     </ul>
                 </li>
 
-                <!-- 6. BÁO GIÁ IN -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">BÁO GIÁ IN ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Báo giá <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-header">In Cơ Bản</li>
                         <li><a href="intamtaninlaser.html">Báo Giá In Laser <span class="badge">Tam Tân</span></a></li>
@@ -281,11 +510,11 @@
                         <li><a href="intamtanstande.html">Báo Giá Chân Standee <span class="badge">Tam Tân</span></a></li>
                         <li><a href="intamtanbackdrop.html">Backdrop Sự Kiện <span class="badge">Tam Tân</span></a></li>
                         <li class="dropdown-divider"></li>
-                        <li class="dropdown-header">Thẻ & Văn Phòng</li>
+                        <li class="dropdown-header">Thẻ &amp; Văn Phòng</li>
                         <li><a href="intamtanthenhua.html">Báo Giá Thẻ Nhựa <span class="badge">Tam Tân</span></a></li>
                         <li><a href="danhmucintamtan.html">Văn Phòng Phẩm <span class="badge">Tam Tân</span></a></li>
                         <li class="dropdown-divider"></li>
-                        <li class="dropdown-header">Hỗ Trợ & Hoá Đơn</li>
+                        <li class="dropdown-header">Hỗ Trợ &amp; Hoá Đơn</li>
                         <li><a href="hoadonintamtan.html">Hoá Đơn <span class="badge badge-danger">Tam Tân</span></a></li>
                         <li><a href="lienheintamtan.html">Liên Hệ Ngay <span class="badge badge-danger">Tam Tân</span></a></li>
                     </ul>
@@ -294,312 +523,313 @@
         </nav>
 
         <div class="header-actions">
-            <!-- NÚT 3 GẠCH CHO MOBILE -->
             <button class="mobile-menu-toggle-btn" id="mobileMenuToggle" title="Mục lục">
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <!-- THANH TÌM KIẾM AESTHETIC VỚI VIỀN NEON -->
-            <div class="neon-wrapper search-container" id="searchContainer">
-                <div class="neon-ring"></div>
+
+            <div class="search-container" id="searchContainer">
                 <div class="search-box">
                     <button class="search-icon-btn" id="searchToggleBtn" title="Tìm kiếm">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     </button>
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search products..." autocomplete="off">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Tìm dịch vụ in..." autocomplete="off">
                 </div>
             </div>
 
-            <!-- Nút Theme Sáng/Tối -->
-            <div class="neon-wrapper">
-                <div class="neon-ring"></div>
-                <button class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển nền Sáng/Tối">
-                    <span id="themeIcon">☀️</span>
-                </button>
-            </div>
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển nền Sáng/Tối">
+                <span id="themeIcon">☀️</span>
+            </button>
 
-            <!-- Nút Tài Khoản / Chào Tên Đăng Ký -->
-            <div class="neon-wrapper">
-                <div class="neon-ring"></div>
-                <button class="auth-btn" id="openAuthModal">Tài Khoản</button>
-            </div>
+            <button class="auth-btn" id="openAuthModal">Tài Khoản</button>
         </div>
     </header>
 
-    <!-- NỘI DUNG CHÍNH BÁO GIÁ IN ẤN PHẤM KPOP & EVENT IDOL -->
-    <main style="padding-top: 100px; padding-bottom: 60px;">
-        <section class="article-ios26-container">
-            
-            <!-- TIÊU ĐỀ BÀI VIẾT -->
-            <h1 class="article-title-ios" style="text-align: center;">
-                BÁO GIÁ IN ẤN PHẤM KPOP & EVENT IDOL
-            </h1>
-            <p class="paragraph-lead" style="text-align: center; max-width: 800px; margin: 0 auto 30px;">
-                Dành riêng cho các Fandom, Event Idol, Cup Holder Event và Quà tặng cá nhân sắc nét, chuẩn màu!
-            </p>
+    <!-- HERO SECTION -->
+    <section class="kpop-hero-section">
+        <div class="kpop-breadcrumb reveal-up">
+            <a href="/">Trang Chủ</a> <span>/</span>
+            <a href="danhmucintamtan.html">Danh Mục Sản Phẩm</a> <span>/</span>
+            <span>In Ấn Phẩm KPOP</span>
+        </div>
+        <h1 class="reveal-up" style="--delay: 0.08s;">
+            Báo Giá In Ấn Phẩm <span>KPOP &amp; Event Idol</span>
+        </h1>
+        <p class="reveal-up" style="--delay: 0.16s;">
+            Dành riêng cho Fandom, Cup Holder Event, Offline Birthday và quà tặng cá nhân — màu sắc chuẩn ảnh gốc, cán màng Hologram &amp; bế khuôn sắc nét.
+        </p>
+        <div class="kpop-quick-nav reveal-up" style="--delay: 0.24s;">
+            <a href="#cup-photocard" class="pill-btn pill-primary">Cup Holder &amp; Photocard</a>
+            <a href="#poster-kpop" class="pill-btn pill-glass">Poster Giấy &amp; Formex</a>
+            <a href="#sticker-standee" class="pill-btn pill-glass">Sticker &amp; Standee Idol</a>
+        </div>
+    </section>
 
-            <!-- CHIA 2 CỘT GLASS CARD: CUP HOLDER & PHOTOCARD -->
-            <div class="article-grid-ios" style="margin-bottom: 35px;">
-                
-                <!-- BẢNG GIÁ IN CUP HOLDER -->
-                <div class="price-table-card" style="margin-bottom: 0;">
-                    <div class="price-table-header">
-                        <span>☕</span> BÁO GIÁ IN CUP HOLDER
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="kpop-main-wrap">
+
+        <!-- HÀNG 1: CUP HOLDER & PHOTOCARD -->
+        <div class="kpop-grid-2 reveal-up" id="cup-photocard">
+
+            <!-- BẢNG GIÁ CUP HOLDER -->
+            <div class="kpop-card">
+                <div class="kpop-card-head">
+                    <div class="kpop-card-title">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <span>Báo Giá In Cup Holder</span>
                     </div>
-                    <div style="padding: 12px 20px 4px; font-size: 0.85rem; color: var(--text-muted); font-style: italic;">
-                        Giấy C300gsm, in 1 mặt, cán mờ/bóng. Tối thiểu 30 cup/mẫu.
-                    </div>
-                    <div style="overflow-x: auto;">
-                        <table class="custom-glass-table">
-                            <thead>
-                                <tr>
-                                    <th>Số lượng</th>
-                                    <th style="text-align: center;">Tiêu chuẩn</th>
-                                    <th style="text-align: center;">Có cánh</th>
-                                    <th style="text-align: center;">Hình nhô</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>50 cup</strong></td>
-                                    <td style="text-align: center;">4.000đ</td>
-                                    <td style="text-align: center;">4.500đ</td>
-                                    <td style="text-align: center;">5.500đ</td>
-                                </tr>
-                                <tr style="background: rgba(0, 136, 255, 0.05);">
-                                    <td><strong style="color: #0088ff;">> 100 cup</strong></td>
-                                    <td style="text-align: center;" class="price-blue">3.400đ</td>
-                                    <td style="text-align: center;" class="price-blue">3.900đ</td>
-                                    <td style="text-align: center;" class="price-blue">5.000đ</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>> 300 cup</strong></td>
-                                    <td style="text-align: center;">2.700đ</td>
-                                    <td style="text-align: center;">3.200đ</td>
-                                    <td style="text-align: center;">4.000đ</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>> 500 cup</strong></td>
-                                    <td style="text-align: center;">2.300đ</td>
-                                    <td style="text-align: center;">2.700đ</td>
-                                    <td style="text-align: center;">3.300đ</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div style="padding: 12px 20px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--card-border);">
-                        • Cán màng Hologram: <strong style="color: var(--text-main);">+2.000đ/cup</strong> | Ép nhũ: Liên hệ Zalo
-                    </div>
+                    <span class="kpop-card-tag">Tối thiểu 30 cup/mẫu</span>
                 </div>
-
-                <!-- BẢNG GIÁ PHOTOCARD & POSTCARD -->
-                <div class="price-table-card" style="margin-bottom: 0;">
-                    <div class="price-table-header" style="background: linear-gradient(135deg, #0088ff, #0055ff);">
-                        <span>📇</span> PHOTOCARD & POSTCARD
-                    </div>
-                    <div style="padding: 12px 20px 4px; font-size: 0.85rem; color: var(--text-muted); font-style: italic;">
-                        Giấy C300gsm, in 2 mặt, cán màng bóng/mờ. Size chuẩn 5.5 x 8.5cm.
-                    </div>
-                    <div style="padding: 10px 20px 20px;">
-                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 2;">
-                            <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--card-border); padding: 8px 0;">
-                                <span>Card 2 nội dung / 2 mặt</span>
-                                <span class="kpop-badge">50.000đ / 100 tấm</span>
-                            </li>
-                            <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--card-border); padding: 8px 0;">
-                                <span>Card nhiều nội dung</span>
-                                <span class="kpop-badge">90.000đ / 100 tấm</span>
-                            </li>
-                            <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--card-border); padding: 8px 0;">
-                                <span>Bo góc máy tiêu chuẩn</span>
-                                <span style="background: var(--card-border); color: var(--text-main); padding: 2px 10px; border-radius: 12px; font-weight: 700;">+20.000đ</span>
-                            </li>
-                            <li style="display: flex; justify-content: space-between; padding: 8px 0;">
-                                <span>Cán màng Hologram hiệu ứng</span>
-                                <span style="background: var(--card-border); color: var(--text-main); padding: 2px 10px; border-radius: 12px; font-weight: 700;">+100.000đ</span>
-                            </li>
-                        </ul>
-                        <div style="margin-top: 15px; font-size: 0.85rem; color: var(--accent-red); font-weight: 800;">
-                            * Số lượng tối thiểu 100 tấm — Trả hàng sau 48h!
-                        </div>
-                    </div>
+                <div class="kpop-sub-note">
+                    Giấy C300gsm, in 1 mặt sắc nét, cán màng mờ hoặc bóng theo yêu cầu.
                 </div>
-
-            </div>
-
-            <!-- BẢNG GIÁ POSTER (GIẤY & FORMEX 5MM) -->
-            <div class="price-table-card">
-                <div class="price-table-header" style="background: linear-gradient(135deg, #34c759, #30d158);">
-                    <span>🖼️</span> BẢNG GIÁ POSTER (GIẤY COUCHES & FORMEX 5MM)
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="custom-glass-table" style="text-align: center;">
+                <div class="kpop-table-scroll">
+                    <table class="kpop-table">
                         <thead>
                             <tr>
-                                <th rowspan="2" style="vertical-align: middle; text-align: left;">Số lượng</th>
-                                <th colspan="3" style="text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2);">Poster Giấy (C300)</th>
-                                <th colspan="3" style="text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2);">Poster Formex 5mm</th>
-                            </tr>
-                            <tr>
-                                <th>A4</th>
-                                <th>A3</th>
-                                <th>A2</th>
-                                <th>A4</th>
-                                <th>A3</th>
-                                <th>A2</th>
+                                <th>Số lượng</th>
+                                <th class="col-center">Tiêu chuẩn</th>
+                                <th class="col-center">Có cánh</th>
+                                <th class="col-center">Hình nhô</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td style="text-align: left;"><strong>Cận dưới (5 - 10 tấm)</strong></td>
-                                <td>5.000đ</td>
-                                <td>9.000đ</td>
-                                <td>20.000đ</td>
-                                <td>13.000đ</td>
-                                <td>27.000đ</td>
-                                <td>55.000đ</td>
+                                <td class="col-bold">50 cup</td>
+                                <td class="col-center">4.000đ</td>
+                                <td class="col-center">4.500đ</td>
+                                <td class="col-center">5.500đ</td>
                             </tr>
-                            <tr style="background: rgba(52, 199, 89, 0.06); font-weight: 700;">
-                                <td style="text-align: left;"><strong style="color: #34c759;">Trên 50 tấm</strong></td>
-                                <td>4.300đ</td>
-                                <td>8.000đ</td>
-                                <td>16.000đ</td>
-                                <td>10.000đ</td>
-                                <td>21.000đ</td>
-                                <td>40.000đ</td>
+                            <tr class="row-highlight">
+                                <td class="col-bold">&gt; 100 cup</td>
+                                <td class="col-center price-highlight">3.400đ</td>
+                                <td class="col-center price-highlight">3.900đ</td>
+                                <td class="col-center price-highlight">5.000đ</td>
                             </tr>
                             <tr>
-                                <td style="text-align: left;"><strong>Trên 100 tấm</strong></td>
-                                <td>3.500đ</td>
-                                <td>7.500đ</td>
-                                <td>15.000đ</td>
-                                <td>9.000đ</td>
-                                <td>18.000đ</td>
-                                <td>36.000đ</td>
+                                <td class="col-bold">&gt; 300 cup</td>
+                                <td class="col-center">2.700đ</td>
+                                <td class="col-center">3.200đ</td>
+                                <td class="col-center">4.000đ</td>
+                            </tr>
+                            <tr>
+                                <td class="col-bold">&gt; 500 cup</td>
+                                <td class="col-center">2.300đ</td>
+                                <td class="col-center">2.700đ</td>
+                                <td class="col-center">3.300đ</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-            </div>
-
-            <!-- CHIA 2 CỘT GLASS CARD: STICKER/PHOTOSTRIP & STANDEE/CHIBI -->
-            <div class="article-grid-ios" style="margin-bottom: 35px;">
-                
-                <!-- BẢNG STICKER & PHOTOSTRIP -->
-                <div class="price-table-card" style="margin-bottom: 0;">
-                    <div class="price-table-header" style="background: linear-gradient(135deg, #ff9500, #ff9f0a);">
-                        <span>🏷️</span> STICKER & PHOTOSTRIP
-                    </div>
-                    <div style="padding: 20px;">
-                        <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; border-bottom: 1px solid var(--card-border); pb-2;">
-                            Sticker Nhựa (Trong / Trắng)
-                        </h4>
-                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 8px;">
-                            <span>> 100 tem (5 x 5cm)</span>
-                            <span class="price-red">1.500đ / tem</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 20px;">
-                            <span>> 100 tờ (10 x 15cm)</span>
-                            <span class="price-red">4.400đ / tờ</span>
-                        </div>
-
-                        <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; border-bottom: 1px solid var(--card-border); pb-2;">
-                            PhotoStrip (C300 / Nhựa Trong)
-                        </h4>
-                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 8px;">
-                            <span>C300 (5 x 15cm)</span>
-                            <span class="price-red">1.500đ / tấm</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
-                            <span>Nhựa trong (5 x 15cm)</span>
-                            <span class="price-red">8.500đ / tấm</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BẢNG STANDEE & CHIBI -->
-                <div class="price-table-card" style="margin-bottom: 0;">
-                    <div class="price-table-header" style="background: linear-gradient(135deg, #8b5cf6, #a855f7);">
-                        <span>👤</span> STANDEE IDOL & CHIBI FORMEX
-                    </div>
-                    <div style="padding: 20px;">
-                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 2.2;">
-                            <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--card-border);">
-                                <span>Standee hình người Idol (60 x 180cm)</span>
-                                <span class="price-blue">480.000đ / bộ</span>
-                            </li>
-                            <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--card-border);">
-                                <span>Chibi Formex để bàn (10 x 30cm)</span>
-                                <span class="price-blue">45.000đ / hình</span>
-                            </li>
-                            <li style="display: flex; justify-content: space-between;">
-                                <span>Standee X Event (60 x 160cm)</span>
-                                <span class="price-blue">155.000đ / bộ</span>
-                            </li>
-                        </ul>
-                        <div style="margin-top: 15px; font-size: 0.82rem; color: var(--text-muted); font-style: italic;">
-                            * Giá đã bao gồm in PP mờ sắc nét và gia công bồi tấm Formex kèm chân đế đầy đủ.
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- NỐI BÁO LƯU Ý CHI TIẾT -->
-            <div style="background: rgba(255, 149, 0, 0.08); border: 1px solid rgba(255, 149, 0, 0.3); border-radius: 18px; padding: 20px; margin-bottom: 35px;">
-                <p style="margin: 0; font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
-                    <strong>📢 LƯU Ý:</strong> Bảng giá trên áp dụng cho đơn hàng sản xuất số lượng tiêu chuẩn. Đối với các yêu cầu gia công đặc biệt như <strong>ép nhũ kim, phủ UV định hình, bế khuôn die-cut phức tạp</strong> hoặc đặt in số lượng cực lớn cho Event Fandom, quý khách vui lòng liên hệ <strong>Hotline: 0904.37.00.10</strong> hoặc <strong>Zalo In Tam Tân</strong> để nhận báo giá chiết khấu ưu đãi nhất!
-                </p>
-            </div>
-
-            <!-- CAPSULE LIÊN HỆ ĐẶT IN KPOP -->
-            <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.04);">
-                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">LIÊN HỆ ĐẶT IN ẤN PHẤM EVENT IDOL</h3>
-                <p style="font-size: 0.88rem; color: var(--text-muted); font-style: italic; margin-bottom: 20px;">In Tam Tân hỗ trợ kiểm tra file in, in test màu miễn phí và giao hàng hỏa tốc tại Hà Nội!</p>
-                
-                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="tel:0904370010" class="ios-submit-btn btn-blue" style="padding: 0 24px; text-decoration: none; height: 42px; font-size: 0.9rem;">
-                            📞 0904.370.010 (Zalo Hoàn)
-                        </a>
-                    </div>
-
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="mailto:intamtan.net@gmail.com" class="ios-submit-btn btn-white" style="padding: 0 24px; text-decoration: none; height: 42px; font-size: 0.9rem;">
-                            ✉️ intamtan.net@gmail.com
-                        </a>
-                    </div>
+                <div class="kpop-card-foot">
+                    • Cán màng Hologram: <strong>+2.000đ/cup</strong> | Ép nhũ kim: Liên hệ Zalo
                 </div>
             </div>
 
-        </section>
-
-        <!-- BẢN ĐỒ CỬA HÀNG -->
-        <section class="map-section">
-            <div class="footer-map">
-                <h3>BẢN ĐỒ VỊ TRÍ</h3>
-                <div class="map-container">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7448.487390100704!2d105.823365!3d21.022933!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7745909f35%3A0x57fc5e42dc387660!2sIn%20Tam%20T%C3%A2n!5e0!3m2!1svi!2sus!4v1745381312355!5m2!1svi!2sus"
-                        allowfullscreen=""
-                        loading="lazy">
-                    </iframe>
+            <!-- BẢNG GIÁ PHOTOCARD & POSTCARD -->
+            <div class="kpop-card">
+                <div class="kpop-card-head">
+                    <div class="kpop-card-title">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Photocard &amp; Postcard</span>
+                    </div>
+                    <span class="kpop-card-tag">5.5 × 8.5 cm</span>
+                </div>
+                <div class="kpop-sub-note">
+                    Giấy C300gsm, in 2 mặt chuẩn màu, cán màng bóng hoặc mờ.
+                </div>
+                <div class="kpop-spec-body">
+                    <div class="kpop-spec-row">
+                        <span>Card 2 nội dung / 2 mặt</span>
+                        <span class="kpop-pill-price">50.000đ / 100 tấm</span>
+                    </div>
+                    <div class="kpop-spec-row">
+                        <span>Card nhiều nội dung</span>
+                        <span class="kpop-pill-price">90.000đ / 100 tấm</span>
+                    </div>
+                    <div class="kpop-spec-row">
+                        <span>Bo góc máy tiêu chuẩn</span>
+                        <span class="kpop-pill-price gold">+20.000đ</span>
+                    </div>
+                    <div class="kpop-spec-row">
+                        <span>Cán màng Hologram hiệu ứng</span>
+                        <span class="kpop-pill-price gold">+100.000đ</span>
+                    </div>
+                </div>
+                <div class="kpop-card-foot urgent">
+                    * Số lượng tối thiểu 100 tấm — Trả hàng sau 48h
                 </div>
             </div>
-        </section>
+
+        </div>
+
+        <!-- HÀNG 2: BẢNG GIÁ POSTER (GIẤY & FORMEX 5MM) -->
+        <div class="kpop-card full-width reveal-up" id="poster-kpop">
+            <div class="kpop-card-head">
+                <div class="kpop-card-title">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Bảng Giá Poster (Giấy Couches &amp; Formex 5mm)</span>
+                </div>
+                <span class="kpop-card-tag">Khổ A4 • A3 • A2</span>
+            </div>
+            <div class="kpop-table-scroll">
+                <table class="kpop-table" style="min-width: 680px;">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" style="vertical-align: middle;">Số lượng</th>
+                            <th colspan="3" class="col-center" style="border-bottom: 1px solid var(--card-border);">Poster Giấy (C300)</th>
+                            <th colspan="3" class="col-center" style="border-bottom: 1px solid var(--card-border);">Poster Formex 5mm</th>
+                        </tr>
+                        <tr>
+                            <th class="col-center">A4</th>
+                            <th class="col-center">A3</th>
+                            <th class="col-center">A2</th>
+                            <th class="col-center">A4</th>
+                            <th class="col-center">A3</th>
+                            <th class="col-center">A2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="col-bold">Cận dưới (5 - 10 tấm)</td>
+                            <td class="col-center">5.000đ</td>
+                            <td class="col-center">9.000đ</td>
+                            <td class="col-center">20.000đ</td>
+                            <td class="col-center">13.000đ</td>
+                            <td class="col-center">27.000đ</td>
+                            <td class="col-center">55.000đ</td>
+                        </tr>
+                        <tr class="row-highlight">
+                            <td class="col-bold">Trên 50 tấm</td>
+                            <td class="col-center price-highlight">4.300đ</td>
+                            <td class="col-center price-highlight">8.000đ</td>
+                            <td class="col-center price-highlight">16.000đ</td>
+                            <td class="col-center price-highlight">10.000đ</td>
+                            <td class="col-center price-highlight">21.000đ</td>
+                            <td class="col-center price-highlight">40.000đ</td>
+                        </tr>
+                        <tr>
+                            <td class="col-bold">Trên 100 tấm</td>
+                            <td class="col-center">3.500đ</td>
+                            <td class="col-center">7.500đ</td>
+                            <td class="col-center">15.000đ</td>
+                            <td class="col-center">9.000đ</td>
+                            <td class="col-center">18.000đ</td>
+                            <td class="col-center">36.000đ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- HÀNG 3: STICKER/PHOTOSTRIP & STANDEE/CHIBI -->
+        <div class="kpop-grid-2 reveal-up" id="sticker-standee">
+
+            <!-- BẢNG STICKER & PHOTOSTRIP -->
+            <div class="kpop-card">
+                <div class="kpop-card-head">
+                    <div class="kpop-card-title">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>Sticker &amp; PhotoStrip</span>
+                    </div>
+                    <span class="kpop-card-tag">Bế demi theo hình</span>
+                </div>
+                <div class="kpop-spec-body">
+                    <div class="kpop-group-label">Sticker Nhựa (Trong / Trắng)</div>
+                    <div class="kpop-spec-row">
+                        <span>&gt; 100 tem (5 × 5cm)</span>
+                        <span class="kpop-pill-price gold">1.500đ / tem</span>
+                    </div>
+                    <div class="kpop-spec-row">
+                        <span>&gt; 100 tờ (10 × 15cm)</span>
+                        <span class="kpop-pill-price gold">4.400đ / tờ</span>
+                    </div>
+
+                    <div class="kpop-group-label" style="margin-top: 10px;">PhotoStrip (C300 / Nhựa Trong)</div>
+                    <div class="kpop-spec-row">
+                        <span>C300 (5 × 15cm)</span>
+                        <span class="kpop-pill-price">1.500đ / tấm</span>
+                    </div>
+                    <div class="kpop-spec-row">
+                        <span>Nhựa trong (5 × 15cm)</span>
+                        <span class="kpop-pill-price">8.500đ / tấm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BẢNG STANDEE & CHIBI -->
+            <div class="kpop-card">
+                <div class="kpop-card-head">
+                    <div class="kpop-card-title">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <span>Standee Idol &amp; Chibi Formex</span>
+                    </div>
+                    <span class="kpop-card-tag">Trọn bộ chân đế</span>
+                </div>
+                <div class="kpop-spec-body">
+                    <div class="kpop-spec-row">
+                        <span>Standee hình người Idol (60 × 180cm)</span>
+                        <span class="kpop-pill-price">480.000đ / bộ</span>
+                    </div>
+                    <div class="kpop-spec-row">
+                        <span>Chibi Formex để bàn (10 × 30cm)</span>
+                        <span class="kpop-pill-price gold">45.000đ / hình</span>
+                    </div>
+                    <div class="kpop-spec-row">
+                        <span>Standee X Event (60 × 160cm)</span>
+                        <span class="kpop-pill-price">155.000đ / bộ</span>
+                    </div>
+                </div>
+                <div class="kpop-card-foot">
+                    * Giá đã bao gồm in PP mờ sắc nét và gia công bồi tấm Formex kèm chân đế đầy đủ.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LƯU Ý CHI TIẾT -->
+        <div class="kpop-notice-box reveal-up">
+            <strong>LƯU Ý:</strong> Bảng giá trên áp dụng cho đơn hàng sản xuất số lượng tiêu chuẩn. Đối với các yêu cầu gia công đặc biệt như <strong>ép nhũ kim, phủ UV định hình, bế khuôn die-cut phức tạp</strong> hoặc đặt in số lượng cực lớn cho Event Fandom, quý khách vui lòng liên hệ <strong>Hotline: 0904.370.010</strong> hoặc <strong>Zalo In Tam Tân</strong> để nhận báo giá chiết khấu ưu đãi nhất.
+        </div>
+
+        <!-- BANNER CTA ĐẶT IN KPOP -->
+        <div class="kpop-cta-banner reveal-up">
+            <h3>Liên Hệ Đặt In Ấn Phẩm Event Idol</h3>
+            <p>In Tam Tân hỗ trợ kiểm tra file in, in test màu miễn phí và giao hàng hỏa tốc tại Hà Nội để kịp tiến độ sự kiện của Fandom.</p>
+            <div class="kpop-cta-actions">
+                <a href="tel:0904370010" class="pill-btn btn-gold-solid">
+                    <i class="fa-solid fa-phone"></i> 0904.370.010 (Zalo Hoàn)
+                </a>
+                <a href="mailto:intamtan.net@gmail.com" class="pill-btn btn-outline-light">
+                    <i class="fa-regular fa-envelope"></i> intamtan.net@gmail.com
+                </a>
+            </div>
+        </div>
+
     </main>
 
-    <!-- FOOTER & PHẢN HỒI EMAIL ĐỒNG BỘ NEON -->
+    <!-- BẢN ĐỒ CỬA HÀNG -->
+    <section class="map-section reveal-up">
+        <div class="footer-map">
+            <span class="section-eyebrow">CHỈ ĐƯỜNG ĐẾN XƯỞNG</span>
+            <h3>Bản Đồ Vị Trí Trụ Sở Chính</h3>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7448.487390100704!2d105.823365!3d21.022933!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7745909f35%3A0x57fc5e42dc387660!2sIn%20Tam%20T%C3%A2n!5e0!3m2!1svi!2sus!4v1745381312355!5m2!1svi!2sus"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & PHẢN HỒI EMAIL -->
     <footer class="site-footer" id="contact">
         <div class="footer-container">
             <div class="footer-grid">
-                
-                <!-- Cột 1: Thông tin Địa chỉ (Trụ sở chính):-->
                 <div class="footer-col brand-col">
                     <div class="footer-logo">
                         <img src="images/logo-192.png?v=3" alt="In Tam Tân Logo" class="logo-img" onerror="this.style.display='none'">
-                        <span>IN TAM TÂN</span>
+                        <span>In Tam Tân</span>
                     </div>
                     <p class="footer-desc">
                         In Tam Tân chuyên in UV, in offset, in decal, card visit, với giá tốt nhất tại Hà Nội. Máy in hiện đại, gia công chuyên nghiệp, bảo hành uy tín.
@@ -607,7 +837,7 @@
                     <div class="contact-info-list">
                         <div class="info-item">
                             <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
-                            <span><b>Trụ Sở Chính:</b> Số 10, ngách 5, ngõ 360 Đê La Thành, Đống Đa, Hà Nội</span>
+                            <span><b>Địa chỉ (Trụ sở chính):</b> Số 10, ngách 5, ngõ 360 Đê La Thành, Đống Đa, Hà Nội</span>
                         </div>
                         <div class="info-item">
                             <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
@@ -620,165 +850,62 @@
                     </div>
                 </div>
 
-                <!-- Cột 2: Form phản hồi CÓ NEON RING SPIN -->
                 <div class="footer-col feedback-col">
-                    <h3 class="footer-col-title">YÊU CẦU BÁO GIÁ & PHẢN HỒI</h3>
+                    <h3 class="footer-col-title">Yêu Cầu Báo Giá &amp; Phản Hồi</h3>
                     <p class="feedback-sub">Quý khách cần báo giá in ấn riêng hoặc gửi file thiết kế, vui lòng điền thông tin tin nhắn tại đây:</p>
-                    
                     <form id="feedbackForm" class="feedback-form">
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="text" id="fbName" placeholder="Họ và tên khách hàng *" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="text" id="fbName" placeholder="Họ và tên khách hàng *" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="fbEmail" placeholder="Email nhận phản hồi *" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="fbEmail" placeholder="Email nhận phản hồi *" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper textarea-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box ios-textarea-box">
-                                    <textarea id="fbMessage" rows="3" placeholder="Nhập quy cách in, kích thước, số lượng hoặc thắc mắc của bạn..." required></textarea>
-                                </div>
+                            <div class="ios-input-box ios-textarea-box">
+                                <textarea id="fbMessage" rows="3" placeholder="Nhập quy cách in, kích thước, số lượng hoặc thắc mắc của bạn..." required></textarea>
                             </div>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mt-10">
-                            <div class="neon-ring"></div>
-                            <button type="submit" class="ios-submit-btn btn-red">
-                                GỬI PHẢN HỒI QUA EMAIL
-                            </button>
-                        </div>
+                        <button type="submit" class="ios-submit-btn btn-dark mt-10">Gửi phản hồi qua Email</button>
                     </form>
                 </div>
-
             </div>
 
-            <!-- Chân trang Copyright -->
             <div class="footer-bottom">
-                <p>© 2026 In Tam Tân. All rights reserved. Design By Quyết</p>
+                <p>© 2026 In Tam Tân (intamtan.net). All rights reserved. Design By Quyết</p>
             </div>
         </div>
     </footer>
 
-    <!-- NÚT TRỜ VỀ ĐẦU TRANG - GÓC TRÁI -->
+    <!-- NÚT TRỞ VỀ ĐẦU TRANG -->
     <div class="float-top-left-container">
-        <div class="neon-wrapper">
-            <div class="neon-ring"></div>
-            <button id="backToTopBtn" class="float-top-left" title="Trở về đầu trang">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-            </button>
-        </div>
+        <button id="backToTopBtn" class="float-top-left" title="Trở về đầu trang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
     </div>
 
-    <!-- FLOATING CONTACTS - GÓC PHẢI -->
+    <!-- FLOATING CONTACTS -->
     <div class="floating-contacts">
-        <!-- Zalo App Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="https://zalo.me/0904370010" target="_blank" class="float-btn float-zalo" data-tooltip="Chat Zalo Tam Tân">
-                <svg width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M24 4C12.95 4 4 11.83 4 21.48C4 26.68 6.84 31.33 11.31 34.5L9.36 41.87C9.17 42.59 9.87 43.19 10.54 42.86L18.8 38.75C20.46 39.27 22.2 39.54 24 39.54C35.05 39.54 44 31.71 44 22.06C44 12.41 35.05 4 24 4Z" fill="#0068FF"/></svg>
-            </a>
-        </div>
-
-        <!-- Facebook App Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/" target="_blank" class="float-btn float-fb" data-tooltip="Ghé thăm Fanpage">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-        </div>
-
-        <!-- Phone Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="tel:0904370010" class="float-btn float-phone" data-tooltip="Gọi Hotline 0904.370.010">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            </a>
-        </div>
+        <a href="https://zalo.me/0904370010" target="_blank" class="float-btn float-zalo" title="Chat Zalo Tam Tân">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M24 4C12.95 4 4 11.83 4 21.48C4 26.68 6.84 31.33 11.31 34.5L9.36 41.87C9.17 42.59 9.87 43.19 10.54 42.86L18.8 38.75C20.46 39.27 22.2 39.54 24 39.54C35.05 39.54 44 31.71 44 22.06C44 12.41 35.05 4 24 4Z" fill="#0068FF"/></svg>
+        </a>
+        <a href="https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/" target="_blank" class="float-btn float-fb" title="Ghé thăm Fanpage">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="tel:0904370010" class="float-btn float-phone" title="Gọi Hotline 0904.370.010">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </a>
     </div>
 
-    <!-- MODAL REVIEW CHI TIẾT SẢN PHẨM / DỊCH VỤ IN -->
-    <div class="modal-overlay" id="productDetailModal">
-        <div class="neon-wrapper modal-neon-box detail-modal-wrapper always-active">
-            <div class="neon-ring"></div>
-            
-            <div class="ios-modal product-detail-card">
-                <div class="close-ios" id="closeDetailModal">✕</div>
-
-                <!-- CỘT TRÁI: HÌNH ẢNH MẪU THỰC TẾ -->
-                <div class="detail-img-col">
-                    <img id="detailMainImg" src="images/item8.jpg" alt="Mẫu In Tam Tân">
-                </div>
-
-                <!-- CỘT PHẢI: THÔNG TIN CHI TIẾT & BÁO GIÁ -->
-                <div class="detail-info-col">
-                    <div class="detail-badge">✨ CHI TIẾT DỊCH VỤ IN</div>
-                    <h2 id="detailTitle">Giá Cuốn Tam Tân</h2>
-                    <p id="detailDesc" class="detail-description">
-                        Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp.
-                    </p>
-
-                    <!-- ĐẶC ĐIỂM KỸ THUẬT VẮT TẮT -->
-                    <div class="detail-specs">
-                        <div class="spec-item">
-                            <span class="spec-label">Chất liệu:</span>
-                            <span id="specMaterial" class="spec-val">Nhôm hợp kim cao cấp / Decal PP</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Kích thước:</span>
-                            <span id="specSize" class="spec-val">60x160cm / 80x200cm</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Thời gian:</span>
-                            <span id="specTime" class="spec-val">Lấy ngay trong ngày</span>
-                        </div>
-                    </div>
-
-                    <!-- CHÂN MODAL & NÚT ĐẶT IN -->
-                    <div class="detail-footer">
-                        <div class="brand-tag">🖨️ In Tam Tân</div>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <a id="detailOrderBtn" href="https://zalo.me/0904370010" target="_blank" class="ios-submit-btn btn-blue detail-btn">
-                                Đặt In Ngay
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL VIDEO -->
-    <div class="modal-overlay" id="videoModal">
-        <div class="video-modal-card">
-            <span class="close-ios" id="closeVideoModal">✕</span>
-            <div class="ratio ratio-16x9">
-                <iframe id="videoIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL TÀI KHOẢN DUAL-PANEL CHUẨN MẪU (BỌC KHUNG NEON RING XOAY 360) -->
+    <!-- MODAL TÀI KHOẢN DUAL-PANEL -->
     <div class="modal-overlay" id="authModal">
-        <div class="neon-wrapper modal-neon-box always-active">
-            <div class="neon-ring"></div>
-            
+        <div class="modal-glass-box">
             <div class="ios-modal auth-dual-container" id="authDualContainer">
                 <div class="close-ios" id="closeAuthModal">✕</div>
 
-                <!-- CỘT TRÁI: ĐĂNG NHẬP -->
                 <div class="auth-panel auth-login-panel">
                     <div class="panel-header">
                         <span class="sub-label">CHÀO MỪNG BẠN TRỞ LẠI</span>
@@ -786,152 +913,87 @@
                         <p>Hệ thống hóa đơn nội bộ Tam Tân</p>
                     </div>
 
-                    <!-- Tra cứu hóa đơn -->
-                    <div class="neon-wrapper full-width-btn mb-12">
-                        <div class="neon-ring"></div>
-                        <a href="hoadonintamtan.html" class="ios-submit-btn btn-green">
-                            🧾 TRA CỨU HOÁ ĐƠN TAM TÂN
-                        </a>
-                    </div>
+                    <a href="hoadonintamtan.html" class="ios-submit-btn btn-green mb-12">
+                        🧾 Tra Cứu Hoá Đơn Tam Tân
+                    </a>
 
                     <form id="authLoginForm" onsubmit="return false;">
                         <div class="form-group-ios">
                             <label>Email tài khoản</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="authEmail" placeholder="name@domain.com" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="authEmail" placeholder="name@domain.com" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Mật khẩu</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="password" id="authPassword" placeholder="••••••••" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="password" id="authPassword" placeholder="••••••••" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="auth-options">
                             <label class="remember-me">
                                 <input type="checkbox" id="rememberMe">
-                                <span>Remember me</span>
+                                <span>Ghi nhớ tôi</span>
                             </label>
-                            <a href="#" id="forgotPasswordBtn" class="forgot-link">Quên Mật Khẩu?</a>
+                            <a href="#" id="forgotPasswordBtn" class="forgot-link">Quên mật khẩu?</a>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mb-12">
-                            <div class="neon-ring"></div>
-                            <button type="submit" id="submitAuthBtn" class="ios-submit-btn btn-blue">
-                                Đăng Nhập
-                            </button>
-                        </div>
+                        <button type="submit" id="submitAuthBtn" class="ios-submit-btn btn-dark mb-12">Đăng Nhập</button>
                     </form>
 
                     <div class="divider"><span>Hoặc đăng nhập nhanh</span></div>
 
-                    <!-- Google Auth -->
-                    <div class="neon-wrapper full-width-btn">
-                        <div class="neon-ring"></div>
-                        <button class="ios-submit-btn btn-white" id="googleAuthBtn">
-                            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-                            Tiếp tục với Google
-                        </button>
-                    </div>
+                    <button class="ios-submit-btn btn-white" id="googleAuthBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                        Tiếp tục với Google
+                    </button>
 
-                    <!-- Chuyển sang Đăng ký trên Mobile -->
                     <div class="switch-mobile-view">
                         Chưa có tài khoản? <a href="#" id="switchToRegisterMobile">Đăng ký ngay</a>
                     </div>
                 </div>
 
-                <!-- CỘT PHẢI: ĐĂNG KÝ -->
                 <div class="auth-panel auth-register-panel">
                     <div class="panel-header">
                         <span class="sub-label">ĐĂNG KÝ</span>
                         <h2>Đăng ký mới</h2>
                         <p>Tạo tài khoản quản lý yêu cầu VAT</p>
                     </div>
-
                     <form id="authRegisterForm" onsubmit="return false;">
                         <div class="form-group-ios">
                             <label>Họ và Tên</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="text" id="regName" placeholder="intamtan" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="text" id="regName" placeholder="intamtan" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Số Zalo</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="tel" id="regPhone" placeholder="09xxxxxxx" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="tel" id="regPhone" placeholder="09xxxxxxx" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Email đăng ký</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="regEmail" placeholder="abc@gmail.com" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="email" id="regEmail" placeholder="abc@gmail.com" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Mật khẩu</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required autocomplete="off"></div>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mt-10">
-                            <div class="neon-ring"></div>
-                            <button type="submit" id="submitRegBtn" class="ios-submit-btn btn-blue">
-                                Đăng Ký
-                            </button>
-                        </div>
+                        <button type="submit" id="submitRegBtn" class="ios-submit-btn btn-dark mt-10">Đăng Ký</button>
                     </form>
-
-                    <!-- Chuyển sang Đăng nhập trên Mobile -->
                     <div class="switch-mobile-view">
                         Đã có tài khoản? <a href="#" id="switchToLoginMobile">Đăng nhập</a>
                     </div>
                 </div>
 
-                <!-- BANNER TRUỢT CHUYỂN ĐỔI CHUNG CẢ HAI CỘT -->
                 <div class="auth-overlay-container">
                     <div class="auth-overlay-panel overlay-left">
                         <h2>Đã có tài khoản?</h2>
                         <p>Đăng nhập để kiểm tra tình trạng xuất hóa đơn đỏ của bạn.</p>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <button class="ios-submit-btn btn-outline" id="switchToLogin">Đăng Nhập</button>
-                        </div>
+                        <button class="ios-submit-btn btn-outline-light" id="switchToLogin">Đăng Nhập</button>
                     </div>
-
                     <div class="auth-overlay-panel overlay-right">
                         <h2>Tạo tài khoản mới?</h2>
                         <p>Đăng ký tài khoản để dễ dàng đặt in và tra cứu lịch sử hóa đơn.</p>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <button class="ios-submit-btn btn-outline" id="switchToRegister">Đăng Ký</button>
-                        </div>
+                        <button class="ios-submit-btn btn-outline-light" id="switchToRegister">Đăng Ký</button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
