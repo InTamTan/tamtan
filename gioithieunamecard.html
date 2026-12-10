@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta property="og:site_name" content="In Tam Tân" />
     <meta name="author" content="In Tam Tân" />
-    <meta name="keywords" content="in card visit hà nội, in danh thiếp lấy ngay, in card couhes 300gsm, xưởng in danh thiếp đê la thành, In Tam Tân" />
+    <meta name="keywords" content="in card visit hà nội, in danh thiếp lấy ngay, in card couche 300gsm, xưởng in danh thiếp đê la thành, In Tam Tân" />
     <meta name="description" content="Chuyên in Card Visit, danh thiếp chuyên nghiệp, giấy Couche, giấy mỹ thuật cao cấp, ép kim, bo góc, bồi dày tại Xưởng In Tam Tân Đê La Thành Hà Nội." />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
@@ -22,10 +22,16 @@
     <meta property="og:image" content="https://intamtan.net/images/logo-192.png?v=3" />
     <link rel="canonical" href="https://intamtan.net/gioithieunamecard.html" />
     <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f59e0b">
 
-    <!-- Fonts & CSS Dùng Chung -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Fonts: Playfair Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <!-- EmailJS & FontAwesome -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Google Tag Manager -->
@@ -70,170 +76,396 @@
     </script>
 
     <style>
-        /* CSS IN CARD VISIT GLASSMORPHISM */
-        .cardvisit-layout-grid {
-            display: grid;
-            grid-template-columns: 2.2fr 1fr;
-            gap: 28px;
-            margin-top: 24px;
+        /* ==================== IN CARD VISIT LUXURY STYLES ==================== */
+        .nc-hero-section {
+            position: relative;
+            padding: 132px 24px 54px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 14% 24%, rgba(255, 200, 130, 0.34) 0%, transparent 48%),
+                radial-gradient(circle at 86% 22%, rgba(196, 181, 253, 0.22) 0%, transparent 45%),
+                var(--bg-color);
         }
 
-        @media (max-width: 992px) {
-            .cardvisit-layout-grid {
+        .nc-hero-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        @media (max-width: 960px) {
+            .nc-hero-inner {
                 grid-template-columns: 1fr;
+                text-align: center;
+                gap: 26px;
+            }
+            .nc-hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .nc-hero-actions {
+                justify-content: center;
             }
         }
 
-        .cardvisit-hero-glass {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 28px;
-            padding: 32px;
-            margin-bottom: 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            text-align: center;
-        }
-
-        body.dark-mode .cardvisit-hero-glass {
-            background: rgba(30, 30, 35, 0.65);
-            border-color: rgba(255, 255, 255, 0.12);
-        }
-
-        .cardvisit-thumb-img {
-            max-width: 200px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-
-        .cardvisit-card-glass {
+        .nc-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 24px;
-            margin-bottom: 24px;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.03);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 18px;
         }
 
-        .cardvisit-card-title {
-            font-size: 1.15rem;
-            font-weight: 800;
+        .nc-breadcrumb a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .nc-hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+            font-weight: 600;
+            line-height: 1.14;
+            letter-spacing: -0.025em;
             color: var(--text-main);
             margin-bottom: 16px;
-            text-transform: uppercase;
+        }
+
+        .nc-hero-title span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .nc-hero-desc {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            line-height: 1.72;
+            margin-bottom: 24px;
+            max-width: 580px;
+        }
+
+        .nc-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nc-preview-frame {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 26px;
+            padding: 16px;
+            box-shadow: var(--shadow-soft);
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .nc-preview-frame img {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            border-radius: 18px;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nc-preview-frame:hover img {
+            transform: scale(1.04);
+        }
+
+        .nc-main-wrap {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 16px 24px 60px;
+        }
+
+        .nc-layout-grid {
+            display: grid;
+            grid-template-columns: 2.15fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .nc-layout-grid { grid-template-columns: 1fr; }
+        }
+
+        .nc-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 26px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+        }
+
+        @media (max-width: 768px) {
+            .nc-card { padding: 22px 18px; }
+        }
+
+        .nc-heading {
+            font-family: var(--font-serif);
+            font-size: 1.38rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .cardvisit-quote-box {
-            background: rgba(0, 136, 255, 0.05);
-            border-left: 4px solid #0088ff;
-            border-radius: 16px;
-            padding: 18px;
+        .nc-heading i {
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .nc-text {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.72;
+        }
+
+        .nc-text strong {
+            color: var(--text-main);
+        }
+
+        .nc-quote-box {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 18px;
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 4px solid var(--accent-gold);
             font-style: italic;
             font-size: 0.92rem;
             color: var(--text-main);
-            margin-top: 14px;
+            line-height: 1.65;
+        }
+
+        .nc-sub-heading {
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-gold);
+            margin-top: 18px;
+            margin-bottom: 10px;
+        }
+
+        .nc-paper-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
             line-height: 1.6;
         }
 
-        .cardvisit-badge-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        .nc-paper-list li {
+            display: flex;
+            align-items: flex-start;
             gap: 10px;
-            margin-top: 12px;
         }
 
-        .cardvisit-badge-item {
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-            font-size: 0.85rem;
-            font-weight: 700;
+        .nc-paper-list i {
+            color: var(--accent-gold);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .nc-paper-list strong {
             color: var(--text-main);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
         }
 
-        body.dark-mode .cardvisit-badge-item {
-            background: rgba(40, 40, 45, 0.5);
+        .nc-finish-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
         }
 
-        .cardvisit-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            border-radius: 16px;
-            overflow: hidden;
+        @media (max-width: 640px) {
+            .nc-finish-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .nc-finish-pill {
+            background: var(--ios-glass);
             border: 1px solid var(--card-border);
-            margin-top: 16px;
-        }
-
-        .cardvisit-table th, .cardvisit-table td {
+            border-radius: 14px;
             padding: 12px 14px;
             text-align: center;
             font-size: 0.85rem;
-            border-bottom: 1px solid var(--card-border);
-            border-right: 1px solid var(--card-border);
+            font-weight: 600;
             color: var(--text-main);
         }
 
-        .cardvisit-table th:last-child, .cardvisit-table td:last-child {
+        /* BẢNG GIÁ DANH THIẾP */
+        .nc-table-scroll {
+            overflow-x: auto;
+            margin-top: 14px;
+        }
+
+        .nc-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            min-width: 560px;
+        }
+
+        .nc-table th {
+            background: linear-gradient(135deg, #27272a, #18181b);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 13px 12px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            line-height: 1.45;
+        }
+
+        .nc-table th:last-child {
             border-right: none;
         }
 
-        .cardvisit-table th {
-            background: #0088ff;
-            color: #ffffff;
-            font-weight: 700;
-            text-transform: uppercase;
+        .nc-table th small {
+            font-weight: 400;
+            opacity: 0.8;
         }
 
-        .cardvisit-table tr:last-child td {
+        .nc-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .nc-table tbody tr:last-child td {
             border-bottom: none;
+        }
+
+        .nc-table tbody tr:hover {
+            background: rgba(245, 158, 11, 0.04);
+        }
+
+        .nc-table td:first-child {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .nc-price-gold {
+            color: var(--accent-gold) !important;
+            font-weight: 700 !important;
+        }
+
+        .nc-price-note {
+            margin-top: 16px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 4px solid var(--accent-gold);
+            font-size: 0.86rem;
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        .nc-price-note small {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* SIDEBAR */
+        .nc-sidebar {
+            position: sticky;
+            top: 96px;
+        }
+
+        .sidebar-order-card {
+            text-align: center;
+            border-top: 3px solid var(--accent-gold);
+        }
+
+        .sidebar-order-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.38rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-order-card p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .commit-dark-card {
+            background: linear-gradient(145deg, #27272a, #18181b);
+            color: #f8fafc;
+            border-radius: 26px;
+            padding: 26px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .commit-dark-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: #fbbf24;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .commit-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+
+        .commit-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .commit-list i {
+            color: #4ade80;
+            margin-top: 4px;
+            flex-shrink: 0;
         }
     </style>
 </head>
 
 <body class="light-mode">
 
-    <!-- HEADER NAVIGATION CHUẨN IOS 26 -->
-    <header>
+    <!-- HEADER NAVIGATION NỔI DẠNG KÍNH MỜ -->
+    <header id="mainHeader">
         <a href="/" class="logo">
             <img src="images/logo-192.png?v=3" alt="In Tam Tân Logo" class="logo-img" onerror="this.style.display='none'">
-            <span>IN TAM TÂN</span>
+            <span>In Tam Tân</span>
         </a>
 
         <nav class="nav-container">
             <ul class="nav-links">
-                <!-- 1. TRANG CHỦ -->
-                <li class="nav-item">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="/">TRANG CHỦ</a>
-                    </div>
-                </li>
+                <li class="nav-item"><a href="/">Trang chủ</a></li>
+                <li class="nav-item"><a href="lienheintamtan.html">Liên hệ</a></li>
 
-                <!-- 2. LIÊN HỆ -->
-                <li class="nav-item">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="lienheintamtan.html">LIÊN HỆ</a>
-                    </div>
-                </li>
-
-                <!-- 3. GIỚI THIỆU -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">GIỚI THIỆU ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Giới thiệu <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="gioithieuintamtan.html">Giới Thiệu Chung <span class="badge">Tam Tân</span></a></li>
                         <li><a href="topcongtyintamtan.html">Top Công Ty Uy Tín <span class="badge">Tam Tân</span></a></li>
@@ -244,12 +476,8 @@
                     </ul>
                 </li>
 
-                <!-- 4. DANH MỤC SẢN PHẨM -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">DANH MỤC SẢN PHẨM ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Sản phẩm <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-submenu">
                             <a href="danhmucintamtan.html" class="submenu-toggle">In Nhanh Văn Phòng ▸</a>
@@ -262,7 +490,6 @@
                                 <li><a href="gioithieutoroi.html">In Tờ Rơi - Flyer</a></li>
                                 <li><a href="gioithieucatlog.html">In Catalogue - Brochure</a></li>
                                 <li><a href="gioithieukepfile.html">In Kẹp File - Folder</a></li>
-                                <li><a href="gioithieuphongbi.html">In Phong Bì - Evenlope</a></li>
                                 <li><a href="gioithieuthenhua.html">In Thẻ Nhựa - Vipcard</a></li>
                                 <li><a href="gioithieutemnhan.html">In Tem Nhãn - Sticker</a></li>
                             </ul>
@@ -305,12 +532,8 @@
                     </ul>
                 </li>
 
-                <!-- 5. MẪU HÀNG -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">MẪU HÀNG ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Mẫu hàng <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="giacuonnhuaintamtan.html">Giá Cuốn Tam Tân <span class="badge">Tam Tân</span></a></li>
                         <li><a href="giachuxintamtan.html">Giá Chữ X Tam Tân <span class="badge">Tam Tân</span></a></li>
@@ -323,12 +546,8 @@
                     </ul>
                 </li>
 
-                <!-- 6. BÁO GIÁ IN -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">BÁO GIÁ IN ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Báo giá <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-header">In Cơ Bản</li>
                         <li><a href="intamtaninlaser.html">Báo Giá In Laser <span class="badge">Tam Tân</span></a></li>
@@ -340,11 +559,11 @@
                         <li><a href="intamtanstande.html">Báo Giá Chân Standee <span class="badge">Tam Tân</span></a></li>
                         <li><a href="intamtanbackdrop.html">Backdrop Sự Kiện <span class="badge">Tam Tân</span></a></li>
                         <li class="dropdown-divider"></li>
-                        <li class="dropdown-header">Thẻ & Văn Phòng</li>
+                        <li class="dropdown-header">Thẻ &amp; Văn Phòng</li>
                         <li><a href="intamtanthenhua.html">Báo Giá Thẻ Nhựa <span class="badge">Tam Tân</span></a></li>
                         <li><a href="danhmucintamtan.html">Văn Phòng Phẩm <span class="badge">Tam Tân</span></a></li>
                         <li class="dropdown-divider"></li>
-                        <li class="dropdown-header">Hỗ Trợ & Hoá Đơn</li>
+                        <li class="dropdown-header">Hỗ Trợ &amp; Hoá Đơn</li>
                         <li><a href="hoadonintamtan.html">Hoá Đơn <span class="badge badge-danger">Tam Tân</span></a></li>
                         <li><a href="lienheintamtan.html">Liên Hệ Ngay <span class="badge badge-danger">Tam Tân</span></a></li>
                     </ul>
@@ -353,249 +572,219 @@
         </nav>
 
         <div class="header-actions">
-            <!-- NÚT 3 GẠCH CHO MOBILE -->
             <button class="mobile-menu-toggle-btn" id="mobileMenuToggle" title="Mục lục">
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <!-- THANH TÌM KIẾM AESTHETIC VỚI VIỀN NEON -->
-            <div class="neon-wrapper search-container" id="searchContainer">
-                <div class="neon-ring"></div>
+
+            <div class="search-container" id="searchContainer">
                 <div class="search-box">
                     <button class="search-icon-btn" id="searchToggleBtn" title="Tìm kiếm">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     </button>
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search products..." autocomplete="off">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Tìm dịch vụ in..." autocomplete="off">
                 </div>
             </div>
 
-            <!-- Nút Theme Sáng/Tối -->
-            <div class="neon-wrapper">
-                <div class="neon-ring"></div>
-                <button class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển nền Sáng/Tối">
-                    <span id="themeIcon">☀️</span>
-                </button>
-            </div>
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển nền Sáng/Tối">
+                <span id="themeIcon">☀️</span>
+            </button>
 
-            <!-- Nút Tài Khoản / Chào Tên Đăng Ký -->
-            <div class="neon-wrapper">
-                <div class="neon-ring"></div>
-                <button class="auth-btn" id="openAuthModal">Tài Khoản</button>
-            </div>
+            <button class="auth-btn" id="openAuthModal">Tài Khoản</button>
         </div>
     </header>
 
-    <!-- NỘI DUNG CHÍNH IN CARD VISIT -->
-    <main style="padding-top: 100px; padding-bottom: 60px;">
-        <section class="article-ios26-container">
-            
-            <!-- HERO TRANG CÓ BREADCRUMB -->
-            <div class="cardvisit-hero-glass">
-                <div style="font-size: 0.85rem; font-weight: 700; color: #0088ff; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
-                    <a href="/" style="color: inherit; text-decoration: none;">Trang Chủ</a> / 
-                    <a href="danhmucintamtan.html" style="color: inherit; text-decoration: none;">In Ấn Văn Phòng</a> / 
-                    In Card Visit
+    <!-- HERO SECTION -->
+    <section class="nc-hero-section">
+        <div class="nc-hero-inner">
+            <div class="reveal-up">
+                <div class="nc-breadcrumb">
+                    <a href="/">Trang Chủ</a> <span>/</span>
+                    <a href="danhmucintamtan.html">In Ấn Văn Phòng</a> <span>/</span>
+                    <span>In Card Visit</span>
                 </div>
 
-                <a href="intamtaninlaser.html">
-                    <img src="img/namcard (3).png" alt="Logo In Tam Tân" class="cardvisit-thumb-img" onerror="this.src='images/item8.jpg'">
-                </a>
-
-                <h1 class="article-title-ios" style="margin-bottom: 8px;">
-                    DỊCH VỤ IN CARD VISIT CHUYÊN NGHIỆP
+                <h1 class="nc-hero-title">
+                    Dịch Vụ In <span>Card Visit</span> Chuyên Nghiệp
                 </h1>
-                <p class="paragraph-lead" style="margin: 0 auto; max-width: 750px;">
-                    Trao danh thiếp chuẩn mực - Khẳng định vị thế và uy tín cá nhân, doanh nghiệp của bạn!
+                <p class="nc-hero-desc">
+                    Trao danh thiếp chỉn chu — thể hiện sự chuyên nghiệp và hỗ trợ kết nối hiệu quả trong giao tiếp kinh doanh.
                 </p>
+
+                <div class="nc-hero-actions">
+                    <a href="#bang-gia-card" class="pill-btn pill-primary">
+                        Xem bảng giá danh thiếp
+                    </a>
+                    <a href="tel:0904370010" class="pill-btn pill-glass">
+                        <i class="fa-solid fa-phone"></i> 0904.370.010
+                    </a>
+                </div>
             </div>
 
-            <!-- BỐ CỤC 2 CỘT NỘI DUNG & SIDEBAR -->
-            <div class="cardvisit-layout-grid">
-                
-                <!-- CỘT TRÁI: CHI TIẾT BÀI VIẾT -->
-                <div>
-                    <!-- KHỐI 1: TẠI SAO CẦN CARD VISIT -->
-                    <div class="cardvisit-card-glass">
-                        <h2 class="cardvisit-card-title">
-                            <span>💼</span> Tại sao bạn cần Card Visit?
-                        </h2>
-                        <p style="font-size: 0.92rem; color: var(--text-main); line-height: 1.7; margin: 0;">
-                            Dù bạn là doanh nhân, kỹ sư, hay bác sĩ... <strong>Card Visit (Danh thiếp)</strong> là công cụ định vị hình ảnh cá nhân và doanh nghiệp không thể thiếu trong giao tiếp kinh doanh.
-                        </p>
-                        <div class="cardvisit-quote-box">
-                            "Trao card visit là trao đi hình ảnh chuyên nghiệp và ấn tượng, góp phần đem lại sự thuận lợi tối đa trong công việc của bạn."
-                        </div>
-                    </div>
+            <div class="nc-preview-frame reveal-up" style="--delay: 0.14s;">
+                <a href="intamtaninlaser.html">
+                    <img src="img/namcard (3).png" alt="Logo In Tam Tân" onerror="this.src='images/item8.jpg'">
+                </a>
+            </div>
+        </div>
+    </section>
 
-                    <!-- KHỐI 2: THÔNG SỐ CHUẨN -->
-                    <div class="cardvisit-card-glass">
-                        <h2 class="cardvisit-card-title">
-                            <span>📐</span> Thông số chuẩn của Card Visit
-                        </h2>
+    <!-- NỘI DUNG CHÍNH 2 CỘT -->
+    <main class="nc-main-wrap">
+        <div class="nc-layout-grid">
 
-                        <h4 style="font-size: 0.95rem; font-weight: 800; color: #0088ff; margin-top: 16px; margin-bottom: 10px; text-transform: uppercase;">
-                            🎨 Chất liệu phổ biến:
-                        </h4>
-                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem; color: var(--text-main); line-height: 1.8;">
-                            <li style="margin-bottom: 6px;">• <strong>Giấy Couche 300gsm:</strong> Trắng mịn, cán mờ chống nước, giữ màu sắc cực tốt.</li>
-                            <li style="margin-bottom: 6px;">• <strong>Giấy Offset 250gsm:</strong> Bề mặt nhám, sang trọng, tạo cảm giác thủ công đặc biệt.</li>
-                            <li>• <strong>Giấy mỹ thuật cao cấp:</strong> Có vân, ánh kim hoặc ngọc trai, khẳng định đẳng cấp thương hiệu.</li>
-                        </ul>
-
-                        <h4 style="font-size: 0.95rem; font-weight: 800; color: #0088ff; margin-top: 20px; margin-bottom: 10px; text-transform: uppercase;">
-                            ✂️ Kích thước & Gia công:
-                        </h4>
-                        <p style="font-size: 0.88rem; color: var(--text-main); margin-bottom: 12px;">
-                            + Kích thước chuẩn phổ biến nhất: <strong>89 x 54 mm</strong> (Hoặc tùy chọn mọi kích thước tại In Tam Tân).
-                        </p>
-
-                        <div class="cardvisit-badge-grid">
-                            <div class="cardvisit-badge-item">Bồi 2-3 lớp dày</div>
-                            <div class="cardvisit-badge-item">Ép kim nhũ vàng/bạc</div>
-                            <div class="cardvisit-badge-item">Bo góc tròn thẩm mỹ</div>
-                            <div class="cardvisit-badge-item">Cán bóng / mờ</div>
-                            <div class="cardvisit-badge-item">Bế CNC định hình</div>
-                            <div class="cardvisit-badge-item">Thúc nổi / chìm logo</div>
-                        </div>
-                    </div>
-
-                    <!-- KHỐI 3: BẢNG GIÁ IN DANH THIẾP TIÊU CHUẨN -->
-                    <div class="cardvisit-card-glass">
-                        <h2 class="cardvisit-card-title">
-                            <span>📊</span> Bảng giá in danh thiếp tiêu chuẩn
-                        </h2>
-
-                        <div style="overflow-x: auto;">
-                            <table class="cardvisit-table">
-                                <thead>
-                                    <tr>
-                                        <th>Số lượng (Hộp)</th>
-                                        <th>Giấy Couche 300<br><small>(Cán mờ)</small></th>
-                                        <th>Giấy Offset 250<br><small>(Không cán)</small></th>
-                                        <th>Giấy Mỹ Thuật<br><small>(Cao cấp)</small></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td style="font-weight: 700;">01 - 08</td>
-                                        <td style="font-weight: 800; color: #0088ff;">60k</td>
-                                        <td>45k</td>
-                                        <td>70k</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-weight: 700;">09 - 15</td>
-                                        <td style="font-weight: 800; color: #0088ff;">55k</td>
-                                        <td>43k</td>
-                                        <td>65k</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-weight: 700;">16 - 19</td>
-                                        <td style="font-weight: 800; color: #0088ff;">50k</td>
-                                        <td>40k</td>
-                                        <td>60k</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-weight: 700;">20 - 49</td>
-                                        <td style="font-weight: 800; color: #0088ff;">48k</td>
-                                        <td>35k</td>
-                                        <td>58k</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-weight: 700;">50 - 100</td>
-                                        <td style="font-weight: 800; color: #0088ff;">45k</td>
-                                        <td>32k</td>
-                                        <td>57k</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-weight: 700;">> 100</td>
-                                        <td style="font-weight: 800; color: #0088ff;">43k</td>
-                                        <td>30k</td>
-                                        <td>55k</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div style="background: rgba(255, 149, 0, 0.08); border-left: 4px solid #ff9500; border-radius: 16px; padding: 16px; font-size: 0.85rem; color: var(--text-main); margin-top: 16px; line-height: 1.6;">
-                            <p style="margin-bottom: 4px;"><strong>Lưu ý:</strong> Bo góc: +5.000đ/hộp | In giấy khách mang đến: 100.000đ/hộp.</p>
-                            <p style="margin: 0; color: var(--text-muted); font-style: italic;">* Giá chưa VAT. Miễn phí ship đơn >1 triệu (bán kính 5km).</p>
-                        </div>
+            <!-- CỘT TRÁI -->
+            <div>
+                <!-- KHỐI 1: TẠI SAO CẦN CARD VISIT -->
+                <div class="nc-card reveal-up">
+                    <h2 class="nc-heading"><i class="fa-solid fa-briefcase"></i> Tại sao bạn cần Card Visit?</h2>
+                    <p class="nc-text">
+                        Dù bạn làm kinh doanh, kỹ thuật hay dịch vụ... <strong>Card Visit (Danh thiếp)</strong> là ấn phẩm gọn nhẹ giúp lưu giữ thông tin liên hệ rõ ràng trong các buổi gặp gỡ, trao đổi công việc.
+                    </p>
+                    <div class="nc-quote-box">
+                        "Trao card visit là gửi gắm thông tin liên hệ rõ ràng, chỉn chu, tạo sự thuận tiện khi đối tác cần kết nối lại."
                     </div>
                 </div>
 
-                <!-- CỘT PHẢI: SIDEBAR ĐẶT IN & CAM KẾT -->
-                <div>
-                    <!-- Khối đặt in nhanh -->
-                    <div class="cardvisit-card-glass" style="text-align: center; border-top: 4px solid #0088ff;">
-                        <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
-                            ĐẶT IN NHANH
-                        </h3>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
-                            Gửi file in qua email hoặc Zalo để được check file và in ngay!
-                        </p>
+                <!-- KHỐI 2: THÔNG SỐ CHUẨN -->
+                <div class="nc-card reveal-up">
+                    <h2 class="nc-heading"><i class="fa-solid fa-ruler-combined"></i> Thông số chuẩn của Card Visit</h2>
 
-                        <a href="mailto:intamtan.net@gmail.com" class="ios-submit-btn btn-outline" style="width: 100%; margin-bottom: 12px; text-decoration: none; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; text-transform: lowercase;">
-                            intamtan.net@gmail.com
-                        </a>
+                    <div class="nc-sub-heading">Chất liệu phổ biến</div>
+                    <ul class="nc-paper-list">
+                        <li><i class="fa-solid fa-check"></i><span><strong>Giấy Couche 300gsm:</strong> Bề mặt mịn, cán mờ giúp hạn chế thấm nước và giữ màu sắc rõ nét.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span><strong>Giấy Offset 250gsm:</strong> Bề mặt nhám tự nhiên, dễ ghi chú thêm thông tin khi cần.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span><strong>Giấy mỹ thuật:</strong> Có vân, ánh kim hoặc bề mặt đặc biệt phù hợp ấn phẩm cao cấp.</span></li>
+                    </ul>
 
-                        <div class="neon-wrapper" style="display: block;">
-                            <div class="neon-ring"></div>
-                            <a href="tel:0904370010" class="ios-submit-btn btn-blue" style="padding: 0; height: 48px; font-size: 0.92rem; text-decoration: none; width: 100%;">
-                                📞 HOTLINE: 0904.370.010
-                            </a>
-                        </div>
-                    </div>
+                    <div class="nc-sub-heading">Kích thước &amp; Gia công</div>
+                    <p class="nc-text">
+                        Kích thước chuẩn phổ biến: <strong>89 × 54 mm</strong> (hoặc tùy chọn kích thước theo yêu cầu tại In Tam Tân).
+                    </p>
 
-                    <!-- Khối cam kết -->
-                    <div style="background: #1c1c1e; color: #ffffff; border-radius: 24px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-                        <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.15); text-transform: uppercase;">
-                            🏆 Cam Kết In Tam Tân
-                        </h3>
-                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.85rem; line-height: 1.8;">
-                            <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
-                                <span style="color: #30d158;">✔</span> Sản phẩm đạt chuẩn chất lượng.
-                            </li>
-                            <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
-                                <span style="color: #30d158;">✔</span> In lại 100% nếu lỗi do sản xuất.
-                            </li>
-                            <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
-                                <span style="color: #30d158;">✔</span> Sản xuất trực tiếp, giá tại xưởng.
-                            </li>
-                            <li style="display: flex; gap: 10px; align-items: center;">
-                                <span style="color: #30d158;">✔</span> Hỗ trợ in test màu trước khi in sll.
-                            </li>
-                        </ul>
+                    <div class="nc-finish-grid">
+                        <div class="nc-finish-pill">Bồi 2-3 lớp dày</div>
+                        <div class="nc-finish-pill">Ép kim nhũ vàng/bạc</div>
+                        <div class="nc-finish-pill">Bo góc tròn</div>
+                        <div class="nc-finish-pill">Cán bóng / mờ</div>
+                        <div class="nc-finish-pill">Bế khuôn định hình</div>
+                        <div class="nc-finish-pill">Thúc nổi / chìm</div>
                     </div>
                 </div>
 
-            </div>
+                <!-- KHỐI 3: BẢNG GIÁ IN DANH THIẾP TIÊU CHUẨN -->
+                <div class="nc-card reveal-up" id="bang-gia-card">
+                    <h2 class="nc-heading"><i class="fa-solid fa-table"></i> Bảng giá in danh thiếp tiêu chuẩn</h2>
 
-        </section>
+                    <div class="nc-table-scroll">
+                        <table class="nc-table">
+                            <thead>
+                                <tr>
+                                    <th>Số lượng (Hộp)</th>
+                                    <th>Giấy Couche 300<br><small>(Cán mờ)</small></th>
+                                    <th>Giấy Offset 250<br><small>(Không cán)</small></th>
+                                    <th>Giấy Mỹ Thuật<br><small>(Cao cấp)</small></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>01 - 08</td>
+                                    <td class="nc-price-gold">60k</td>
+                                    <td>45k</td>
+                                    <td>70k</td>
+                                </tr>
+                                <tr>
+                                    <td>09 - 15</td>
+                                    <td class="nc-price-gold">55k</td>
+                                    <td>43k</td>
+                                    <td>65k</td>
+                                </tr>
+                                <tr>
+                                    <td>16 - 19</td>
+                                    <td class="nc-price-gold">50k</td>
+                                    <td>40k</td>
+                                    <td>60k</td>
+                                </tr>
+                                <tr>
+                                    <td>20 - 49</td>
+                                    <td class="nc-price-gold">48k</td>
+                                    <td>35k</td>
+                                    <td>58k</td>
+                                </tr>
+                                <tr>
+                                    <td>50 - 100</td>
+                                    <td class="nc-price-gold">45k</td>
+                                    <td>32k</td>
+                                    <td>57k</td>
+                                </tr>
+                                <tr>
+                                    <td>&gt; 100</td>
+                                    <td class="nc-price-gold">43k</td>
+                                    <td>30k</td>
+                                    <td>55k</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-        <!-- BẢN ĐỒ CỬA HÀNG -->
-        <section class="map-section">
-            <div class="footer-map">
-                <h3>BẢN ĐỒ VỊ TRÍ</h3>
-                <div class="map-container">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7448.487390100704!2d105.823365!3d21.022933!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7745909f35%3A0x57fc5e42dc387660!2sIn%20Tam%20T%C3%A2n!5e0!3m2!1svi!2sus!4v1745381312355!5m2!1svi!2sus"
-                        allowfullscreen=""
-                        loading="lazy">
-                    </iframe>
+                    <div class="nc-price-note">
+                        <strong>Lưu ý:</strong> Bo góc: +5.000đ/hộp | In giấy khách mang đến: 100.000đ/hộp.
+                        <small>* Giá chưa bao gồm VAT. Miễn phí ship đơn &gt; 1 triệu (bán kính 5km).</small>
+                    </div>
                 </div>
             </div>
-        </section>
+
+            <!-- CỘT PHẢI: SIDEBAR -->
+            <aside class="nc-sidebar">
+                <div class="nc-card sidebar-order-card reveal-up">
+                    <h3>Đặt In Nhanh</h3>
+                    <p>Gửi file in qua email hoặc Zalo để được kiểm tra file và hỗ trợ in nhanh.</p>
+
+                    <a href="mailto:intamtan.net@gmail.com" class="ios-submit-btn btn-outline" style="width: 100%; margin-bottom: 12px; text-decoration: none; display: flex; align-items: center; justify-content: center; height: 42px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; text-transform: lowercase;">
+                        intamtan.net@gmail.com
+                    </a>
+
+                    <a href="tel:0904370010" class="pill-btn pill-primary" style="width: 100%;">
+                        <i class="fa-solid fa-phone"></i> Hotline: 0904.370.010
+                    </a>
+                </div>
+
+                <div class="commit-dark-card reveal-up" style="--delay: 0.1s;">
+                    <h3>Cam Kết In Tam Tân</h3>
+                    <ul class="commit-list">
+                        <li><i class="fa-solid fa-check"></i><span>Thành phẩm sắc nét, đúng quy cách thống nhất.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Hỗ trợ in lại nếu lỗi do kỹ thuật sản xuất của xưởng.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Sản xuất trực tiếp tại xưởng Đê La Thành, Hà Nội.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Hỗ trợ kiểm tra file và in test mẫu trước khi in nhiều.</span></li>
+                    </ul>
+                </div>
+            </aside>
+
+        </div>
     </main>
 
-    <!-- FOOTER & PHẢN HỒI EMAIL ĐỒNG BỘ NEON -->
+    <!-- BẢN ĐỒ CỬA HÀNG -->
+    <section class="map-section reveal-up">
+        <div class="footer-map">
+            <span class="section-eyebrow">CHỈ ĐƯỜNG ĐẾN XƯỞNG</span>
+            <h3>Bản Đồ Vị Trí Trụ Sở Chính</h3>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7448.487390100704!2d105.823365!3d21.022933!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7745909f35%3A0x57fc5e42dc387660!2sIn%20Tam%20T%C3%A2n!5e0!3m2!1svi!2sus!4v1745381312355!5m2!1svi!2sus"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & PHẢN HỒI EMAIL -->
     <footer class="site-footer" id="contact">
         <div class="footer-container">
             <div class="footer-grid">
-                
-                <!-- Cột 1: Thông tin Địa chỉ (Trụ sở chính):-->
                 <div class="footer-col brand-col">
                     <div class="footer-logo">
                         <img src="images/logo-192.png?v=3" alt="In Tam Tân Logo" class="logo-img" onerror="this.style.display='none'">
-                        <span>IN TAM TÂN</span>
+                        <span>In Tam Tân</span>
                     </div>
                     <p class="footer-desc">
                         In Tam Tân chuyên in UV, in offset, in decal, card visit, với giá tốt nhất tại Hà Nội. Máy in hiện đại, gia công chuyên nghiệp, bảo hành uy tín.
@@ -603,7 +792,7 @@
                     <div class="contact-info-list">
                         <div class="info-item">
                             <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
-                            <span><b>Trụ Sở Chính:</b> Số 10, ngách 5, ngõ 360 Đê La Thành, Đống Đa, Hà Nội</span>
+                            <span><b>Địa chỉ (Trụ sở chính):</b> Số 10, ngách 5, ngõ 360 Đê La Thành, Đống Đa, Hà Nội</span>
                         </div>
                         <div class="info-item">
                             <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
@@ -616,165 +805,62 @@
                     </div>
                 </div>
 
-                <!-- Cột 2: Form phản hồi CÓ NEON RING SPIN -->
                 <div class="footer-col feedback-col">
-                    <h3 class="footer-col-title">YÊU CẦU BÁO GIÁ & PHẢN HỒI</h3>
+                    <h3 class="footer-col-title">Yêu Cầu Báo Giá &amp; Phản Hồi</h3>
                     <p class="feedback-sub">Quý khách cần báo giá in ấn riêng hoặc gửi file thiết kế, vui lòng điền thông tin tin nhắn tại đây:</p>
-                    
                     <form id="feedbackForm" class="feedback-form">
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="text" id="fbName" placeholder="Họ và tên khách hàng *" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="text" id="fbName" placeholder="Họ và tên khách hàng *" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="fbEmail" placeholder="Email nhận phản hồi *" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="fbEmail" placeholder="Email nhận phản hồi *" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper textarea-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box ios-textarea-box">
-                                    <textarea id="fbMessage" rows="3" placeholder="Nhập quy cách in, kích thước, số lượng hoặc thắc mắc của bạn..." required></textarea>
-                                </div>
+                            <div class="ios-input-box ios-textarea-box">
+                                <textarea id="fbMessage" rows="3" placeholder="Nhập quy cách in, kích thước, số lượng hoặc thắc mắc của bạn..." required></textarea>
                             </div>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mt-10">
-                            <div class="neon-ring"></div>
-                            <button type="submit" class="ios-submit-btn btn-red">
-                                GỬI PHẢN HỒI QUA EMAIL
-                            </button>
-                        </div>
+                        <button type="submit" class="ios-submit-btn btn-dark mt-10">Gửi phản hồi qua Email</button>
                     </form>
                 </div>
-
             </div>
 
-            <!-- Chân trang Copyright -->
             <div class="footer-bottom">
-                <p>© 2026 In Tam Tân. All rights reserved. Design By Quyết</p>
+                <p>© 2026 In Tam Tân (intamtan.net). All rights reserved. Design By Quyết</p>
             </div>
         </div>
     </footer>
 
-    <!-- NÚT TRỜ VỀ ĐẦU TRANG - GÓC TRÁI -->
+    <!-- NÚT TRỞ VỀ ĐẦU TRANG -->
     <div class="float-top-left-container">
-        <div class="neon-wrapper">
-            <div class="neon-ring"></div>
-            <button id="backToTopBtn" class="float-top-left" title="Trở về đầu trang">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-            </button>
-        </div>
+        <button id="backToTopBtn" class="float-top-left" title="Trở về đầu trang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
     </div>
 
-    <!-- FLOATING CONTACTS - GÓC PHẢI -->
+    <!-- FLOATING CONTACTS -->
     <div class="floating-contacts">
-        <!-- Zalo App Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="https://zalo.me/0904370010" target="_blank" class="float-btn float-zalo" data-tooltip="Chat Zalo Tam Tân">
-                <svg width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M24 4C12.95 4 4 11.83 4 21.48C4 26.68 6.84 31.33 11.31 34.5L9.36 41.87C9.17 42.59 9.87 43.19 10.54 42.86L18.8 38.75C20.46 39.27 22.2 39.54 24 39.54C35.05 39.54 44 31.71 44 22.06C44 12.41 35.05 4 24 4Z" fill="#0068FF"/></svg>
-            </a>
-        </div>
-
-        <!-- Facebook App Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/" target="_blank" class="float-btn float-fb" data-tooltip="Ghé thăm Fanpage">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-        </div>
-
-        <!-- Phone Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="tel:0904370010" class="float-btn float-phone" data-tooltip="Gọi Hotline 0904.370.010">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            </a>
-        </div>
+        <a href="https://zalo.me/0904370010" target="_blank" class="float-btn float-zalo" title="Chat Zalo Tam Tân">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M24 4C12.95 4 4 11.83 4 21.48C4 26.68 6.84 31.33 11.31 34.5L9.36 41.87C9.17 42.59 9.87 43.19 10.54 42.86L18.8 38.75C20.46 39.27 22.2 39.54 24 39.54C35.05 39.54 44 31.71 44 22.06C44 12.41 35.05 4 24 4Z" fill="#0068FF"/></svg>
+        </a>
+        <a href="https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/" target="_blank" class="float-btn float-fb" title="Ghé thăm Fanpage">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="tel:0904370010" class="float-btn float-phone" title="Gọi Hotline 0904.370.010">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </a>
     </div>
 
-    <!-- MODAL REVIEW CHI TIẾT SẢN PHẨM / DỊCH VỤ IN -->
-    <div class="modal-overlay" id="productDetailModal">
-        <div class="neon-wrapper modal-neon-box detail-modal-wrapper always-active">
-            <div class="neon-ring"></div>
-            
-            <div class="ios-modal product-detail-card">
-                <div class="close-ios" id="closeDetailModal">✕</div>
-
-                <!-- CỘT TRÁI: HÌNH ẢNH MẪU THỰC TẾ -->
-                <div class="detail-img-col">
-                    <img id="detailMainImg" src="images/item8.jpg" alt="Mẫu In Tam Tân">
-                </div>
-
-                <!-- CỘT PHẢI: THÔNG TIN CHI TIẾT & BÁO GIÁ -->
-                <div class="detail-info-col">
-                    <div class="detail-badge">✨ CHI TIẾT DỊCH VỤ IN</div>
-                    <h2 id="detailTitle">Giá Cuốn Tam Tân</h2>
-                    <p id="detailDesc" class="detail-description">
-                        Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp.
-                    </p>
-
-                    <!-- ĐẶC ĐIỂM KỸ THUẬT VẮT TẮT -->
-                    <div class="detail-specs">
-                        <div class="spec-item">
-                            <span class="spec-label">Chất liệu:</span>
-                            <span id="specMaterial" class="spec-val">Nhôm hợp kim cao cấp / Decal PP</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Kích thước:</span>
-                            <span id="specSize" class="spec-val">60x160cm / 80x200cm</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Thời gian:</span>
-                            <span id="specTime" class="spec-val">Lấy ngay trong ngày</span>
-                        </div>
-                    </div>
-
-                    <!-- CHÂN MODAL & NÚT ĐẶT IN -->
-                    <div class="detail-footer">
-                        <div class="brand-tag">🖨️ In Tam Tân</div>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <a id="detailOrderBtn" href="https://zalo.me/0904370010" target="_blank" class="ios-submit-btn btn-blue detail-btn">
-                                Đặt In Ngay
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL VIDEO -->
-    <div class="modal-overlay" id="videoModal">
-        <div class="video-modal-card">
-            <span class="close-ios" id="closeVideoModal">✕</span>
-            <div class="ratio ratio-16x9">
-                <iframe id="videoIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL TÀI KHOẢN DUAL-PANEL CHUẨN MẪU (BỌC KHUNG NEON RING XOAY 360) -->
+    <!-- MODAL TÀI KHOẢN DUAL-PANEL -->
     <div class="modal-overlay" id="authModal">
-        <div class="neon-wrapper modal-neon-box always-active">
-            <div class="neon-ring"></div>
-            
+        <div class="modal-glass-box">
             <div class="ios-modal auth-dual-container" id="authDualContainer">
                 <div class="close-ios" id="closeAuthModal">✕</div>
 
-                <!-- CỘT TRÁI: ĐĂNG NHẬP -->
                 <div class="auth-panel auth-login-panel">
                     <div class="panel-header">
                         <span class="sub-label">CHÀO MỪNG BẠN TRỞ LẠI</span>
@@ -782,152 +868,87 @@
                         <p>Hệ thống hóa đơn nội bộ Tam Tân</p>
                     </div>
 
-                    <!-- Tra cứu hóa đơn -->
-                    <div class="neon-wrapper full-width-btn mb-12">
-                        <div class="neon-ring"></div>
-                        <a href="hoadonintamtan.html" class="ios-submit-btn btn-green">
-                            🧾 TRA CỨU HOÁ ĐƠN TAM TÂN
-                        </a>
-                    </div>
+                    <a href="hoadonintamtan.html" class="ios-submit-btn btn-green mb-12">
+                        🧾 Tra Cứu Hoá Đơn Tam Tân
+                    </a>
 
                     <form id="authLoginForm" onsubmit="return false;">
                         <div class="form-group-ios">
                             <label>Email tài khoản</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="authEmail" placeholder="name@domain.com" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="authEmail" placeholder="name@domain.com" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Mật khẩu</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="password" id="authPassword" placeholder="••••••••" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="password" id="authPassword" placeholder="••••••••" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="auth-options">
                             <label class="remember-me">
                                 <input type="checkbox" id="rememberMe">
-                                <span>Remember me</span>
+                                <span>Ghi nhớ tôi</span>
                             </label>
-                            <a href="#" id="forgotPasswordBtn" class="forgot-link">Quên Mật Khẩu?</a>
+                            <a href="#" id="forgotPasswordBtn" class="forgot-link">Quên mật khẩu?</a>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mb-12">
-                            <div class="neon-ring"></div>
-                            <button type="submit" id="submitAuthBtn" class="ios-submit-btn btn-blue">
-                                Đăng Nhập
-                            </button>
-                        </div>
+                        <button type="submit" id="submitAuthBtn" class="ios-submit-btn btn-dark mb-12">Đăng Nhập</button>
                     </form>
 
                     <div class="divider"><span>Hoặc đăng nhập nhanh</span></div>
 
-                    <!-- Google Auth -->
-                    <div class="neon-wrapper full-width-btn">
-                        <div class="neon-ring"></div>
-                        <button class="ios-submit-btn btn-white" id="googleAuthBtn">
-                            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-                            Tiếp tục với Google
-                        </button>
-                    </div>
+                    <button class="ios-submit-btn btn-white" id="googleAuthBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                        Tiếp tục với Google
+                    </button>
 
-                    <!-- Chuyển sang Đăng ký trên Mobile -->
                     <div class="switch-mobile-view">
                         Chưa có tài khoản? <a href="#" id="switchToRegisterMobile">Đăng ký ngay</a>
                     </div>
                 </div>
 
-                <!-- CỘT PHẢI: ĐĂNG KÝ -->
                 <div class="auth-panel auth-register-panel">
                     <div class="panel-header">
                         <span class="sub-label">ĐĂNG KÝ</span>
                         <h2>Đăng ký mới</h2>
                         <p>Tạo tài khoản quản lý yêu cầu VAT</p>
                     </div>
-
                     <form id="authRegisterForm" onsubmit="return false;">
                         <div class="form-group-ios">
                             <label>Họ và Tên</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="text" id="regName" placeholder="intamtan" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="text" id="regName" placeholder="intamtan" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Số Zalo</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="tel" id="regPhone" placeholder="09xxxxxxx" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="tel" id="regPhone" placeholder="09xxxxxxx" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Email đăng ký</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="regEmail" placeholder="abc@gmail.com" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="email" id="regEmail" placeholder="abc@gmail.com" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Mật khẩu</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required autocomplete="off"></div>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mt-10">
-                            <div class="neon-ring"></div>
-                            <button type="submit" id="submitRegBtn" class="ios-submit-btn btn-blue">
-                                Đăng Ký
-                            </button>
-                        </div>
+                        <button type="submit" id="submitRegBtn" class="ios-submit-btn btn-dark mt-10">Đăng Ký</button>
                     </form>
-
-                    <!-- Chuyển sang Đăng nhập trên Mobile -->
                     <div class="switch-mobile-view">
                         Đã có tài khoản? <a href="#" id="switchToLoginMobile">Đăng nhập</a>
                     </div>
                 </div>
 
-                <!-- BANNER TRUỢT CHUYỂN ĐỔI CHUNG CẢ HAI CỘT -->
                 <div class="auth-overlay-container">
                     <div class="auth-overlay-panel overlay-left">
                         <h2>Đã có tài khoản?</h2>
                         <p>Đăng nhập để kiểm tra tình trạng xuất hóa đơn đỏ của bạn.</p>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <button class="ios-submit-btn btn-outline" id="switchToLogin">Đăng Nhập</button>
-                        </div>
+                        <button class="ios-submit-btn btn-outline-light" id="switchToLogin">Đăng Nhập</button>
                     </div>
-
                     <div class="auth-overlay-panel overlay-right">
                         <h2>Tạo tài khoản mới?</h2>
                         <p>Đăng ký tài khoản để dễ dàng đặt in và tra cứu lịch sử hóa đơn.</p>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <button class="ios-submit-btn btn-outline" id="switchToRegister">Đăng Ký</button>
-                        </div>
+                        <button class="ios-submit-btn btn-outline-light" id="switchToRegister">Đăng Ký</button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
