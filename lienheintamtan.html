@@ -5,27 +5,33 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>In Tam Tân - Thông Tin Liên Hệ & Đội Ngũ Hỗ Trợ 24/7</title>
+    <title>In Tam Tân - Thông Tin Liên Hệ &amp; Đội Ngũ Hỗ Trợ</title>
     <link rel="icon" type="image/png" sizes="192x192" href="images/logo-192.png" />
     <link rel="apple-touch-icon" href="images/logo-192.png" />
     <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta property="og:site_name" content="In Tam Tân" />
     <meta name="author" content="In Tam Tân" />
-    <meta name="keywords" content="liên hệ in tam tân, số điện thoại nhà in tam tân, Địa chỉ (Trụ sở chính):in tam tân đê la thành, chuyển khoản in tam tân, vietqr in tam tân" />
-    <meta name="description" content="Thông tin liên hệ chi tiết Công ty TNHH Tam Tân: Số điện thoại các bộ phận in Decan tầng 2, in A4 tầng 1, giờ làm việc và tài khoản thanh toán VietQR." />
+    <meta name="keywords" content="liên hệ in tam tân, số điện thoại nhà in tam tân, địa chỉ in tam tân đê la thành, chuyển khoản in tam tân, vietqr in tam tân" />
+    <meta name="description" content="Thông tin liên hệ chi tiết Công ty TNHH Tam Tân: Hotline, bộ phận In Fast A4 tầng 1, In Decan tầng 2, giờ làm việc và tài khoản thanh toán VietQR." />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="In Tam Tân - Thông Tin Liên Hệ & Đội Ngũ Hỗ Trợ 24/7" />
-    <meta property="og:description" content="Thông tin liên hệ chi tiết Công ty TNHH Tam Tân: Số điện thoại các bộ phận in Decan tầng 2, in A4 tầng 1, giờ làm việc và tài khoản thanh toán VietQR." />
+    <meta property="og:title" content="In Tam Tân - Thông Tin Liên Hệ &amp; Đội Ngũ Hỗ Trợ" />
+    <meta property="og:description" content="Thông tin liên hệ chi tiết Công ty TNHH Tam Tân: Hotline, bộ phận In Fast A4 tầng 1, In Decan tầng 2, giờ làm việc và tài khoản thanh toán VietQR." />
     <meta property="og:url" content="https://intamtan.net/lienheintamtan.html" />
     <meta property="og:image" content="https://intamtan.net/images/logo-192.png?v=3" />
     <link rel="canonical" href="https://intamtan.net/lienheintamtan.html" />
     <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f59e0b">
 
-    <!-- Fonts & CSS Dùng Chung -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Fonts: Playfair Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <!-- EmailJS & FontAwesome -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Google Tag Manager -->
@@ -70,169 +76,379 @@
     </script>
 
     <style>
-        /* CSS KHUNG LIÊN HỆ ĐỘC QUYỀN IOS 26 GLASSMORPHISM */
-        .ios26-contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin-bottom: 40px;
+        /* ==================== BỐ CỤC LIÊN HỆ CÂN ĐỐI ==================== */
+        .lh-hero {
+            padding: 135px 24px 48px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 15% 22%, rgba(255, 200, 130, 0.3) 0%, transparent 48%),
+                radial-gradient(circle at 85% 20%, rgba(196, 181, 253, 0.2) 0%, transparent 45%),
+                var(--bg-color);
         }
 
-        .ios26-tile-card {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+        .lh-hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .lh-hero h1 span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .lh-hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .lh-wrap {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 12px 24px 64px;
+        }
+
+        /* Khung ưu tiên 1: Hotline & Thông tin trụ sở nổi bật ngang */
+        .hotline-priority-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--accent-gold);
             border-radius: 28px;
             padding: 28px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        body.dark-mode .ios26-tile-card {
-            background: rgba(30, 30, 35, 0.65);
-            border-color: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-        }
-
-        .ios26-tile-card:hover {
-            transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
-        }
-
-        .tile-header {
-            display: flex;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 24px;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 20px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--card-border);
         }
 
-        .tile-icon-avatar {
-            width: 46px;
-            height: 46px;
-            border-radius: 16px;
-            display: flex;
+        @media (max-width: 900px) {
+            .hotline-priority-card {
+                grid-template-columns: 1fr;
+                padding: 22px 18px;
+            }
+        }
+
+        .priority-tag {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            color: #ffffff;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent-gold);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
         }
 
-        .tile-title-group h3 {
-            font-size: 1.12rem;
-            font-weight: 800;
-            margin: 0;
-            color: var(--text-main);
-            letter-spacing: -0.2px;
-        }
-
-        .tile-title-group p {
-            font-size: 0.8rem;
-            margin: 2px 0 0;
-            color: var(--text-muted);
+        .hotline-priority-card h2 {
+            font-family: var(--font-serif);
+            font-size: 1.48rem;
             font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
         }
 
-        /* Nút Bấm Số Điện Thoại Dạng Pill iOS */
-        .ios-phone-pill-list {
+        .hotline-mst {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .hotline-main-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-decoration: none;
+            margin-bottom: 14px;
+        }
+
+        .hotline-btn-group {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
             gap: 10px;
         }
 
-        .ios-phone-pill-item {
+        .priority-meta-box {
+            background: var(--ios-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .priority-meta-row strong {
+            display: block;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .priority-meta-row span,
+        .priority-meta-row a {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            line-height: 1.55;
+        }
+
+        /* Lưới 3 cột cân đối cho: 1. Tầng 1 (In A4), 2. Tầng 2 (In Decan), 3. Giờ làm việc */
+        .balanced-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 28px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 1024px) {
+            .balanced-3col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lh-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 26px;
+            padding: 26px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+        }
+
+        .lh-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+            border-color: rgba(180, 83, 9, 0.28);
+        }
+
+        .lh-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .lh-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--ios-glass);
+            border: 1px solid var(--card-border);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .lh-card-head h3 {
+            font-family: var(--font-serif);
+            font-size: 1.24rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .lh-card-head p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .staff-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .staff-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(255, 255, 255, 0.5);
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 16px;
+            background: var(--ios-glass);
             border: 1px solid var(--card-border);
-            padding: 10px 16px;
-            border-radius: 18px;
-            transition: all 0.25s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
-        body.dark-mode .ios-phone-pill-item {
-            background: rgba(255, 255, 255, 0.05);
+        .staff-row:hover {
+            transform: translateX(3px);
+            border-color: rgba(180, 83, 9, 0.35);
         }
 
-        .ios-phone-pill-item:hover {
-            background: rgba(0, 136, 255, 0.08);
-            border-color: rgba(0, 136, 255, 0.3);
-            transform: translateX(4px);
-        }
-
-        .staff-info {
+        .staff-name {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-weight: 700;
+            gap: 10px;
+            font-weight: 600;
             font-size: 0.9rem;
             color: var(--text-main);
         }
 
-        .staff-badge {
-            width: 26px;
-            height: 26px;
+        .staff-avatar {
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            background: rgba(0, 136, 255, 0.12);
-            color: #0088ff;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--accent-gold);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
-        .phone-links {
-            display: flex;
-            gap: 8px;
-        }
-
-        .phone-btn-capsule {
-            background: linear-gradient(135deg, #0088ff, #0055ff);
-            color: #ffffff !important;
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 0.82rem;
-            font-weight: 800;
+        .staff-phone-pill {
+            background: var(--accent-dark);
+            color: var(--accent-dark-text);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
             text-decoration: none;
-            box-shadow: 0 4px 10px rgba(0, 136, 255, 0.25);
-            transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
-        .phone-btn-capsule:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 15px rgba(0, 136, 255, 0.4);
+        .hours-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
         }
 
-        /* Thẻ VietQR Sang Trọng */
-        .qr-card-ios {
-            grid-column: 1 / -1;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(59, 130, 246, 0.08));
-            border: 1px solid rgba(139, 92, 246, 0.25);
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 0;
+            border-bottom: 1px dashed var(--card-border);
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--ios-glass);
+            border: 1px solid var(--card-border);
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--text-main);
+        }
+
+        .hours-note {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.22);
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Thẻ VietQR */
+        .vietqr-card {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            justify-content: space-around;
-            gap: 25px;
-            padding: 32px;
+            justify-content: space-between;
+            gap: 28px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), var(--card-bg));
+            margin-bottom: 28px;
         }
 
-        .qr-info-side {
-            max-width: 480px;
+        .vietqr-info {
+            flex: 1;
+            min-width: 280px;
         }
 
-        .qr-img-glass-box {
+        .vietqr-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .vietqr-info p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.62;
+            margin-bottom: 16px;
+        }
+
+        .bank-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            margin-bottom: 20px;
+            font-size: 0.94rem;
+            color: var(--text-main);
+        }
+
+        .bank-stk {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .vietqr-box {
             background: #ffffff;
             padding: 14px;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+            text-align: center;
+            border: 1px solid rgba(24, 24, 27, 0.06);
+        }
+
+        .vietqr-box img {
+            width: 155px;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .vietqr-box span {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #18181b;
+        }
+
+        .pdf-cta-wrap {
             text-align: center;
         }
     </style>
@@ -240,37 +456,20 @@
 
 <body class="light-mode">
 
-    <!-- HEADER NAVIGATION CHUẨN IOS 26 -->
-    <header>
+    <!-- HEADER NAVIGATION NỔI DẠNG KÍNH MỜ -->
+    <header id="mainHeader">
         <a href="/" class="logo">
             <img src="images/logo-192.png?v=3" alt="In Tam Tân Logo" class="logo-img" onerror="this.style.display='none'">
-            <span>IN TAM TÂN</span>
+            <span>In Tam Tân</span>
         </a>
 
         <nav class="nav-container">
             <ul class="nav-links">
-                <!-- 1. TRANG CHỦ -->
-                <li class="nav-item">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="/">TRANG CHỦ</a>
-                    </div>
-                </li>
+                <li class="nav-item"><a href="/">Trang chủ</a></li>
+                <li class="nav-item"><a href="lienheintamtan.html">Liên hệ</a></li>
 
-                <!-- 2. LIÊN HỆ -->
-                <li class="nav-item">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="lienheintamtan.html">LIÊN HỆ</a>
-                    </div>
-                </li>
-
-                <!-- 3. GIỚI THIỆU -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">GIỚI THIỆU ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Giới thiệu <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="gioithieuintamtan.html">Giới Thiệu Chung <span class="badge">Tam Tân</span></a></li>
                         <li><a href="topcongtyintamtan.html">Top Công Ty Uy Tín <span class="badge">Tam Tân</span></a></li>
@@ -281,12 +480,8 @@
                     </ul>
                 </li>
 
-                <!-- 4. DANH MỤC SẢN PHẨM -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">DANH MỤC SẢN PHẨM ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Sản phẩm <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-submenu">
                             <a href="danhmucintamtan.html" class="submenu-toggle">In Nhanh Văn Phòng ▸</a>
@@ -341,12 +536,8 @@
                     </ul>
                 </li>
 
-                <!-- 5. MẪU HÀNG -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">MẪU HÀNG ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Mẫu hàng <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="giacuonnhuaintamtan.html">Giá Cuốn Tam Tân <span class="badge">Tam Tân</span></a></li>
                         <li><a href="giachuxintamtan.html">Giá Chữ X Tam Tân <span class="badge">Tam Tân</span></a></li>
@@ -359,12 +550,8 @@
                     </ul>
                 </li>
 
-                <!-- 6. BÁO GIÁ IN -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">BÁO GIÁ IN ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Báo giá <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-header">In Cơ Bản</li>
                         <li><a href="intamtaninlaser.html">Báo Giá In Laser <span class="badge">Tam Tân</span></a></li>
@@ -376,11 +563,11 @@
                         <li><a href="intamtanstande.html">Báo Giá Chân Standee <span class="badge">Tam Tân</span></a></li>
                         <li><a href="intamtanbackdrop.html">Backdrop Sự Kiện <span class="badge">Tam Tân</span></a></li>
                         <li class="dropdown-divider"></li>
-                        <li class="dropdown-header">Thẻ & Văn Phòng</li>
+                        <li class="dropdown-header">Thẻ &amp; Văn Phòng</li>
                         <li><a href="intamtanthenhua.html">Báo Giá Thẻ Nhựa <span class="badge">Tam Tân</span></a></li>
                         <li><a href="danhmucintamtan.html">Văn Phòng Phẩm <span class="badge">Tam Tân</span></a></li>
                         <li class="dropdown-divider"></li>
-                        <li class="dropdown-header">Hỗ Trợ & Hoá Đơn</li>
+                        <li class="dropdown-header">Hỗ Trợ &amp; Hoá Đơn</li>
                         <li><a href="hoadonintamtan.html">Hoá Đơn <span class="badge badge-danger">Tam Tân</span></a></li>
                         <li><a href="lienheintamtan.html">Liên Hệ Ngay <span class="badge badge-danger">Tam Tân</span></a></li>
                     </ul>
@@ -389,291 +576,215 @@
         </nav>
 
         <div class="header-actions">
-            <!-- NÚT 3 GẠCH CHO MOBILE -->
             <button class="mobile-menu-toggle-btn" id="mobileMenuToggle" title="Mục lục">
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <!-- THANH TÌM KIẾM AESTHETIC VỚI VIỀN NEON -->
-            <div class="neon-wrapper search-container" id="searchContainer">
-                <div class="neon-ring"></div>
+
+            <div class="search-container" id="searchContainer">
                 <div class="search-box">
                     <button class="search-icon-btn" id="searchToggleBtn" title="Tìm kiếm">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     </button>
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search products..." autocomplete="off">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Tìm dịch vụ in..." autocomplete="off">
                 </div>
             </div>
 
-            <!-- Nút Theme Sáng/Tối -->
-            <div class="neon-wrapper">
-                <div class="neon-ring"></div>
-                <button class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển nền Sáng/Tối">
-                    <span id="themeIcon">☀️</span>
-                </button>
-            </div>
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển nền Sáng/Tối">
+                <span id="themeIcon">☀️</span>
+            </button>
 
-            <!-- Nút Tài Khoản / Chào Tên Đăng Ký -->
-            <div class="neon-wrapper">
-                <div class="neon-ring"></div>
-                <button class="auth-btn" id="openAuthModal">Tài Khoản</button>
-            </div>
+            <button class="auth-btn" id="openAuthModal">Tài Khoản</button>
         </div>
     </header>
 
-    <!-- NỘI DUNG CHÍNH TRANG LIÊN HỆ GIAO DIỆN MỚI -->
-    <main style="padding-top: 100px; padding-bottom: 60px;">
-        <section class="article-ios26-container">
-            
-            <!-- TIÊU ĐỀ BÀI VIẾT -->
-            <h1 class="article-title-ios" style="text-align: center;">
-                LIÊN HỆ XƯỞNG IN TAM TÂN
-            </h1>
-            <p class="paragraph-lead" style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
-                Đội ngũ kỹ thuật & tư vấn báo giá phục vụ 24/7 — Chuyên nghiệp, nhanh chóng, chu đáo!
-            </p>
+    <!-- HERO -->
+    <section class="lh-hero">
+        <div class="hero-pill-badge reveal-up">
+            <span class="pulse-dot"></span> Hỗ trợ kỹ thuật &amp; báo giá nhanh 
+        </div>
+        <h1 class="reveal-up" style="--delay: 0.08s;">
+            Liên Hệ Xưởng <span>In Tam Tân</span>
+        </h1>
+        <p class="reveal-up" style="--delay: 0.16s;">
+            Ưu tiên kết nối trực tiếp qua Hotline, tiếp theo là bộ phận In Fast A4 tầng 1 và In Decan tầng 2, cùng giờ làm việc và VietQR .
+        </p>
+    </section>
 
-            <!-- LƯỚI TILE LIÊN HỆ ĐA SẮC IOS 26 -->
-            <div class="ios26-contact-grid">
-                
-                <!-- TILE 1: CÔNG TY TNHH TAM TÂN (TRỤ SỞ CHÍNH) -->
-                <div class="ios26-tile-card">
-                    <div class="tile-header">
-                        <div class="tile-icon-avatar" style="background: linear-gradient(135deg, #ff3b30, #ff2d55);">
-                            🏢
-                        </div>
-                        <div class="tile-title-group">
-                            <h3>CÔNG TY TNHH TAM TÂN</h3>
-                            <p>Mã Số Thuế: 0104437468</p>
-                        </div>
-                    </div>
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="lh-wrap">
 
-                    <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main);">
-                        <p style="margin-bottom: 10px;">
-                            <strong>🔥 Hotline Tư Vấn:</strong><br>
-                            <a href="tel:0904370010" style="color: var(--accent-red); font-size: 1.15rem; font-weight: 800; text-decoration: none;">0904.370.010</a>
-                        </p>
-                        <p style="margin-bottom: 10px;">
-                            <strong>📍 Địa chỉ (Trụ sở chính):</strong><br>
-                            Số 10, ngách 5, ngõ 360 Đê La Thành, Đống Đa, Hà Nội
-                        </p>
-                        <p style="margin: 0;">
-                            <strong>✉️ Email tiếp nhận file:</strong><br>
-                            <a href="mailto:intamtan.net@gmail.com" style="color: #0088ff; font-weight: 700; text-decoration: none;">intamtan.net@gmail.com</a>
-                        </p>
-                    </div>
-                </div>
+        <!-- 1. ƯU TIÊN HOTLINE & THÔNG TIN TRỤ SỞ -->
+        <section class="hotline-priority-card reveal-up">
+            <div>
+                <div class="priority-tag"><i class="fa-solid fa-phone-volume"></i> Ưu tiên 1 · Hotline &amp; Trụ sở</div>
+                <h2>Công Ty TNHH Tam Tân </h2>
+                <div class="hotline-mst">Mã Số Thuế: 0104437468 </div>
 
-                <!-- TILE 2: MẢNG IN DECAN TẦNG 2 -->
-                <div class="ios26-tile-card">
-                    <div class="tile-header">
-                        <div class="tile-icon-avatar" style="background: linear-gradient(135deg, #0088ff, #0055ff);">
-                            🖨️
-                        </div>
-                        <div class="tile-title-group">
-                            <h3>IN DECAN & KHỔ LỚN</h3>
-                            <p>Kỹ thuật & Đặt hàng Tầng 2</p>
-                        </div>
-                    </div>
+                <a href="tel:0904370010" class="hotline-main-link">
+                    <i class="fa-solid fa-phone"></i> 0904.370.010 
+                </a>
 
-                    <div class="ios-phone-pill-list">
-                        <div class="ios-phone-pill-item">
-                            <div class="staff-info">
-                                <span class="staff-badge">C</span>
-                                <span>Cường</span>
-                            </div>
-                            <div class="phone-links">
-                                <a href="tel:0963229027" class="phone-btn-capsule">0963.229.027</a>
-                            </div>
-                        </div>
-
-                        <div class="ios-phone-pill-item">
-                            <div class="staff-info">
-                                <span class="staff-badge">X</span>
-                                <span>Xứng</span>
-                            </div>
-                            <div class="phone-links">
-                                <a href="tel:0983380701" class="phone-btn-capsule">0983.380.701</a>
-                            </div>
-                        </div>
-
-                        <div class="ios-phone-pill-item">
-                            <div class="staff-info">
-                                <span class="staff-badge">Q</span>
-                                <span>Quân</span>
-                            </div>
-                            <div class="phone-links">
-                                <a href="tel:0876845177" class="phone-btn-capsule">0876.845.177</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TILE 3: MẢNG IN A4 TẦNG 1 -->
-                <div class="ios26-tile-card">
-                    <div class="tile-header">
-                        <div class="tile-icon-avatar" style="background: linear-gradient(135deg, #34c759, #30d158);">
-                            📄
-                        </div>
-                        <div class="tile-title-group">
-                            <h3>IN FAST A4 & VĂN PHÒNG</h3>
-                            <p>Kỹ thuật & Đặt hàng Tầng 1</p>
-                        </div>
-                    </div>
-
-                    <div class="ios-phone-pill-list">
-                        <div class="ios-phone-pill-item">
-                            <div class="staff-info">
-                                <span class="staff-badge" style="background: rgba(52, 199, 89, 0.15); color: #34c759;">Q</span>
-                                <span>Quyết</span>
-                            </div>
-                            <div class="phone-links">
-                                <a href="tel:0356688088" class="phone-btn-capsule" style="background: linear-gradient(135deg, #34c759, #30d158);">087.866.3332</a>
-                            </div>
-                        </div>
-
-                        <div class="ios-phone-pill-item">
-                            <div class="staff-info">
-                                <span class="staff-badge" style="background: rgba(52, 199, 89, 0.15); color: #34c759;">S</span>
-                                <span>Sự</span>
-                            </div>
-                            <div class="phone-links">
-                                <a href="tel:0978550466" class="phone-btn-capsule" style="background: linear-gradient(135deg, #34c759, #30d158);">0978.550.466</a>
-                            </div>
-                        </div>
-
-                        <div class="ios-phone-pill-item">
-                            <div class="staff-info">
-                                <span class="staff-badge" style="background: rgba(52, 199, 89, 0.15); color: #34c759;">T</span>
-                                <span>Tuấn</span>
-                            </div>
-                            <div class="phone-links">
-                                <a href="tel:0522162576" class="phone-btn-capsule" style="background: linear-gradient(135deg, #34c759, #30d158);">0522.162.576</a>
-                            </div>
-                        </div>
-
-                        <div class="ios-phone-pill-item">
-                            <div class="staff-info">
-                                <span class="staff-badge" style="background: rgba(52, 199, 89, 0.15); color: #34c759;">T</span>
-                                <span>Tú</span>
-                            </div>
-                            <div class="phone-links">
-                                <a href="tel:0987785020" class="phone-btn-capsule" style="background: linear-gradient(135deg, #34c759, #30d158);">0987.785.020</a>
-                            </div>
-                        </div>
-
-                        <div class="ios-phone-pill-item">
-                            <div class="staff-info">
-                                <span class="staff-badge" style="background: rgba(52, 199, 89, 0.15); color: #34c759;">D</span>
-                                <span>Diệu</span>
-                            </div>
-                            <div class="phone-links">
-                                <a href="tel:0973928371" class="phone-btn-capsule" style="background: linear-gradient(135deg, #34c759, #30d158);">0973.928.371</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TILE 4: GIỜ LÀM VIỆC XƯỞNG -->
-                <div class="ios26-tile-card">
-                    <div class="tile-header">
-                        <div class="tile-icon-avatar" style="background: linear-gradient(135deg, #ff9500, #ff9f0a);">
-                            ⏰
-                        </div>
-                        <div class="tile-title-group">
-                            <h3>GIỜ LÀM VIỆC TẠI XƯỞNG</h3>
-                            <p>Mở cửa tất cả các ngày trong tuần</p>
-                        </div>
-                    </div>
-
-                    <div style="font-size: 0.92rem; line-height: 2.2; color: var(--text-main);">
-                        <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--card-border);">
-                            <span><strong>Ca Sáng:</strong></span>
-                            <span style="font-weight: 700; color: #0088ff;">08h00 — 12h00</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--card-border);">
-                            <span><strong>Ca Chiều:</strong></span>
-                            <span style="font-weight: 700; color: #0088ff;">14h00 — 19h00</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span><strong>Ca Tối:</strong></span>
-                            <span style="font-weight: 700; color: #0088ff;">20h00 — 22h00</span>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 15px; font-size: 0.82rem; color: var(--accent-red); font-style: italic; text-align: center; padding: 8px; background: rgba(255, 59, 48, 0.06); border-radius: 12px;">
-                        📌 Lưu ý: Thứ 7 & Chủ Nhật nghỉ ca làm việc buổi tối.
-                    </div>
-                </div>
-
-                <!-- TILE 5 (BANNER RỘNG): THÔNG TIN THANH TOÁN VIETQR -->
-                <div class="ios26-tile-card qr-card-ios">
-                    <div class="qr-info-side">
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                            <span style="font-size: 1.5rem;">💳</span>
-                            <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin: 0;">
-                                CHUYỂN KHOẢN QUA VIETQR
-                            </h3>
-                        </div>
-                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
-                            Quý khách vui lòng quét mã QR bên cạnh để chuyển khoản cọc hoặc thanh toán đơn hàng tự động nhập số tiền & nội dung:
-                        </p>
-                        <div style="font-size: 0.95rem; line-height: 1.8; color: var(--text-main);">
-                            <p style="margin-bottom: 6px;">Chủ tài khoản: <strong style="color: var(--accent-red); font-size: 1.1rem;">TRAN QUOC HOAN</strong></p>
-                            <p style="margin-bottom: 14px;">Ngân hàng: <strong style="color: #0088ff;">Vietcombank (VCB)</strong> — Số TK: <strong style="color: #0088ff; font-size: 1.1rem;">0021000773177</strong></p>
-                        </div>
-                        <div class="neon-wrapper" style="display: inline-block;">
-                            <div class="neon-ring"></div>
-                            <a href="https://vietqr.net/0021000773177-VCB-TRANQUOCHOAN" target="_blank" class="ios-submit-btn btn-blue" style="text-decoration: none; padding: 0 20px; height: 38px; font-size: 0.85rem;">
-                                🔗 Mở ứng dụng ngân hàng quét VietQR ↗
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="qr-img-glass-box">
-                        <img src="https://img.vietqr.io/image/VCB-0021000773177-print.png" alt="Mã VietQR In Tam Tân" style="width: 150px; height: auto; display: block;" onerror="this.src='images/logo.png'">
-                        <span style="font-size: 0.75rem; font-weight: 800; color: #0088ff; display: block; margin-top: 6px;">VIETQR QUÉT TỰ ĐỘNG</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- NÚT TẢI BÁO GIÁ PDF TỔNG HỢP -->
-            <div style="text-align: center; margin-top: 10px;">
-                <div class="neon-wrapper" style="display: inline-block;">
-                    <div class="neon-ring"></div>
-                    <a href="download/dl.pdf" target="_blank" class="ios-submit-btn btn-red" style="padding: 0 35px; height: 50px; font-size: 1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px;">
-                        📄 TẢI BÁO GIÁ CHI TIẾT (FILE PDF)
-                    </a>
+                <div class="hotline-btn-group">
+                    <a href="tel:0904370010" class="pill-btn pill-primary">Gọi Hotline ngay</a>
+                    <a href="https://zalo.me/0904370010" target="_blank" class="pill-btn pill-glass">Chat Zalo</a>
                 </div>
             </div>
 
-        </section>
-
-        <!-- BẢN ĐỒ CỬA HÀNG -->
-        <section class="map-section">
-            <div class="footer-map">
-                <h3>BẢN ĐỒ VỊ TRÍ</h3>
-                <div class="map-container">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7448.487390100704!2d105.823365!3d21.022933!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7745909f35%3A0x57fc5e42dc387660!2sIn%20Tam%20T%C3%A2n!5e0!3m2!1svi!2sus!4v1745381312355!5m2!1svi!2sus"
-                        allowfullscreen=""
-                        loading="lazy">
-                    </iframe>
+            <div class="priority-meta-box">
+                <div class="priority-meta-row">
+                    <strong>Địa chỉ (Trụ sở chính) </strong>
+                    <span>Số 10, ngách 5, ngõ 360 Đê La Thành, Đống Đa, Hà Nội </span>
+                </div>
+                <div class="priority-meta-row">
+                    <strong>Email tiếp nhận file </strong>
+                    <a href="mailto:intamtan.net@gmail.com" class="link-main">intamtan.net@gmail.com </a>
                 </div>
             </div>
         </section>
+
+        <!-- 2. CÂN ĐỐI 3 KHUNG: TẦNG 1 (IN A4) -> TẦNG 2 (IN DECAN) -> GIỜ LÀM VIỆC -->
+        <div class="balanced-3col">
+
+            <!-- ƯU TIÊN 2: IN FAST A4 TẦNG 1 -->
+            <section class="lh-card reveal-up" style="--delay: 0.06s;">
+                <div class="lh-card-head">
+                    <div class="lh-card-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <div>
+                        <h3>In Fast A4 &amp; Văn Phòng </h3>
+                        <p>Ưu tiên 2 · Tầng 1 </p>
+                    </div>
+                </div>
+                <div class="staff-list">
+                    <div class="staff-row">
+                        <div class="staff-name"><span class="staff-avatar">Q</span> Quyết </div>
+                        <a href="tel:0878663332" class="staff-phone-pill">087.866.3332 </a>
+                    </div>
+                    <div class="staff-row">
+                        <div class="staff-name"><span class="staff-avatar">S</span> Sự </div>
+                        <a href="tel:0978550466" class="staff-phone-pill">0978.550.466 </a>
+                    </div>
+                    <div class="staff-row">
+                        <div class="staff-name"><span class="staff-avatar">T</span> Tuấn </div>
+                        <a href="tel:0522162576" class="staff-phone-pill">0522.162.576 </a>
+                    </div>
+                    <div class="staff-row">
+                        <div class="staff-name"><span class="staff-avatar">T</span> Tú </div>
+                        <a href="tel:0987785020" class="staff-phone-pill">0987.785.020 </a>
+                    </div>
+                    <div class="staff-row">
+                        <div class="staff-name"><span class="staff-avatar">D</span> Diệu </div>
+                        <a href="tel:0973928371" class="staff-phone-pill">0973.928.371 </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ƯU TIÊN 3: IN DECAN TẦNG 2 -->
+            <section class="lh-card reveal-up" style="--delay: 0.12s;">
+                <div class="lh-card-head">
+                    <div class="lh-card-icon"><i class="fa-solid fa-print"></i></div>
+                    <div>
+                        <h3>In Decan &amp; Khổ Lớn </h3>
+                        <p>Ưu tiên 3 · Tầng 2 </p>
+                    </div>
+                </div>
+                <div class="staff-list">
+                    <div class="staff-row">
+                        <div class="staff-name"><span class="staff-avatar">C</span> Cường </div>
+                        <a href="tel:0963229027" class="staff-phone-pill">0963.229.027 </a>
+                    </div>
+                    <div class="staff-row">
+                        <div class="staff-name"><span class="staff-avatar">X</span> Xứng </div>
+                        <a href="tel:0983380701" class="staff-phone-pill">0983.380.701 </a>
+                    </div>
+                    <div class="staff-row">
+                        <div class="staff-name"><span class="staff-avatar">Q</span> Quân </div>
+                        <a href="tel:0876845177" class="staff-phone-pill">0876.845.177 </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GIỜ LÀM VIỆC -->
+            <section class="lh-card reveal-up" style="--delay: 0.18s;">
+                <div class="lh-card-head">
+                    <div class="lh-card-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div>
+                        <h3>Giờ Làm Việc Tại Xưởng </h3>
+                        <p>Mở cửa tất cả các ngày </p>
+                    </div>
+                </div>
+                <div class="hours-list">
+                    <div class="hours-row">
+                        <span>Ca Sáng </span>
+                        <span class="hours-badge">08h00 — 12h00 </span>
+                    </div>
+                    <div class="hours-row">
+                        <span>Ca Chiều </span>
+                        <span class="hours-badge">14h00 — 19h00 </span>
+                    </div>
+                    <div class="hours-row">
+                        <span>Ca Tối </span>
+                        <span class="hours-badge">20h00 — 22h00 </span>
+                    </div>
+                </div>
+                <div class="hours-note">
+                    Lưu ý: Thứ 7 &amp; Chủ Nhật nghỉ ca làm việc buổi tối .
+                </div>
+            </section>
+
+        </div>
+
+        <!-- 3. THANH TOÁN VIETQR -->
+        <section class="lh-card vietqr-card reveal-up" style="--delay: 0.22s;">
+            <div class="vietqr-info">
+                <span class="section-eyebrow">THANH TOÁN NHANH CHÓNG</span>
+                <h3>Chuyển Khoản Qua VietQR </h3>
+                <p>Quét mã QR bên cạnh để đặt cọc hoặc thanh toán đơn hàng thuận tiện, đúng thông tin tài khoản .</p>
+                <div class="bank-meta">
+                    <div>Chủ TK: <strong>TRAN QUOC HOAN </strong></div>
+                    <div>Ngân hàng: <strong>Vietcombank (VCB) </strong></div>
+                    <div>Số TK: <span class="bank-stk">0021000773177 </span></div>
+                </div>
+                <a href="https://vietqr.net/0021000773177-VCB-TRANQUOCHOAN" target="_blank" class="pill-btn pill-primary">
+                    Mở ứng dụng ngân hàng quét VietQR ↗ 
+                </a>
+            </div>
+            <div class="vietqr-box">
+                <img src="https://img.vietqr.io/image/VCB-0021000773177-print.png" alt="Mã VietQR In Tam Tân" onerror="this.src='images/logo.png'">
+                <span>VIETQR QUÉT TỰ ĐỘNG </span>
+            </div>
+        </section>
+
+        <!-- NÚT TẢI BÁO GIÁ PDF -->
+        <div class="pdf-cta-wrap reveal-up">
+            <a href="download/dl.pdf" target="_blank" class="pill-btn pill-primary">
+                <i class="fa-regular fa-file-pdf"></i> Tải Báo Giá Chi Tiết (File PDF) 
+            </a>
+        </div>
     </main>
 
-    <!-- FOOTER & PHẢN HỒI EMAIL ĐỒNG BỘ NEON -->
+    <!-- BẢN ĐỒ CỬA HÀNG -->
+    <section class="map-section reveal-up">
+        <div class="footer-map">
+            <span class="section-eyebrow">CHỈ ĐƯỜNG ĐẾN XƯỞNG</span>
+            <h3>Bản Đồ Vị Trí Trụ Sở Chính</h3>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7448.487390100704!2d105.823365!3d21.022933!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7745909f35%3A0x57fc5e42dc387660!2sIn%20Tam%20T%C3%A2n!5e0!3m2!1svi!2sus!4v1745381312355!5m2!1svi!2sus"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & PHẢN HỒI EMAIL -->
     <footer class="site-footer" id="contact">
         <div class="footer-container">
             <div class="footer-grid">
-                
-                <!-- Cột 1: Thông tin Địa chỉ (Trụ sở chính):-->
                 <div class="footer-col brand-col">
                     <div class="footer-logo">
                         <img src="images/logo-192.png?v=3" alt="In Tam Tân Logo" class="logo-img" onerror="this.style.display='none'">
-                        <span>IN TAM TÂN</span>
+                        <span>In Tam Tân</span>
                     </div>
                     <p class="footer-desc">
                         In Tam Tân chuyên in UV, in offset, in decal, card visit, với giá tốt nhất tại Hà Nội. Máy in hiện đại, gia công chuyên nghiệp, bảo hành uy tín.
@@ -681,7 +792,7 @@
                     <div class="contact-info-list">
                         <div class="info-item">
                             <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
-                            <span><b>Trụ Sở Chính:</b> Số 10, ngách 5, ngõ 360 Đê La Thành, Đống Đa, Hà Nội</span>
+                            <span><b>Địa chỉ (Trụ sở chính):</b> Số 10, ngách 5, ngõ 360 Đê La Thành, Đống Đa, Hà Nội</span>
                         </div>
                         <div class="info-item">
                             <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
@@ -694,165 +805,62 @@
                     </div>
                 </div>
 
-                <!-- Cột 2: Form phản hồi CÓ NEON RING SPIN -->
                 <div class="footer-col feedback-col">
-                    <h3 class="footer-col-title">YÊU CẦU BÁO GIÁ & PHẢN HỒI</h3>
+                    <h3 class="footer-col-title">Yêu Cầu Báo Giá &amp; Phản Hồi</h3>
                     <p class="feedback-sub">Quý khách cần báo giá in ấn riêng hoặc gửi file thiết kế, vui lòng điền thông tin tin nhắn tại đây:</p>
-                    
                     <form id="feedbackForm" class="feedback-form">
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="text" id="fbName" placeholder="Họ và tên khách hàng *" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="text" id="fbName" placeholder="Họ và tên khách hàng *" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="fbEmail" placeholder="Email nhận phản hồi *" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="fbEmail" placeholder="Email nhận phản hồi *" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper textarea-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box ios-textarea-box">
-                                    <textarea id="fbMessage" rows="3" placeholder="Nhập quy cách in, kích thước, số lượng hoặc thắc mắc của bạn..." required></textarea>
-                                </div>
+                            <div class="ios-input-box ios-textarea-box">
+                                <textarea id="fbMessage" rows="3" placeholder="Nhập quy cách in, kích thước, số lượng hoặc thắc mắc của bạn..." required></textarea>
                             </div>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mt-10">
-                            <div class="neon-ring"></div>
-                            <button type="submit" class="ios-submit-btn btn-red">
-                                GỬI PHẢN HỒI QUA EMAIL
-                            </button>
-                        </div>
+                        <button type="submit" class="ios-submit-btn btn-dark mt-10">Gửi phản hồi qua Email</button>
                     </form>
                 </div>
-
             </div>
 
-            <!-- Chân trang Copyright -->
             <div class="footer-bottom">
-                <p>© 2026 In Tam Tân. All rights reserved. Design By Quyết</p>
+                <p>© 2026 In Tam Tân (intamtan.net). All rights reserved. Design By Quyết</p>
             </div>
         </div>
     </footer>
 
-    <!-- NÚT TRỜ VỀ ĐẦU TRANG - GÓC TRÁI -->
+    <!-- NÚT TRỞ VỀ ĐẦU TRANG -->
     <div class="float-top-left-container">
-        <div class="neon-wrapper">
-            <div class="neon-ring"></div>
-            <button id="backToTopBtn" class="float-top-left" title="Trở về đầu trang">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-            </button>
-        </div>
+        <button id="backToTopBtn" class="float-top-left" title="Trở về đầu trang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
     </div>
 
-    <!-- FLOATING CONTACTS - GÓC PHẢI -->
+    <!-- FLOATING CONTACTS -->
     <div class="floating-contacts">
-        <!-- Zalo App Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="https://zalo.me/0904370010" target="_blank" class="float-btn float-zalo" data-tooltip="Chat Zalo Tam Tân">
-                <svg width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M24 4C12.95 4 4 11.83 4 21.48C4 26.68 6.84 31.33 11.31 34.5L9.36 41.87C9.17 42.59 9.87 43.19 10.54 42.86L18.8 38.75C20.46 39.27 22.2 39.54 24 39.54C35.05 39.54 44 31.71 44 22.06C44 12.41 35.05 4 24 4Z" fill="#0068FF"/></svg>
-            </a>
-        </div>
-
-        <!-- Facebook App Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/" target="_blank" class="float-btn float-fb" data-tooltip="Ghé thăm Fanpage">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-        </div>
-
-        <!-- Phone Icon -->
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="tel:0904370010" class="float-btn float-phone" data-tooltip="Gọi Hotline 0904.370.010">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            </a>
-        </div>
+        <a href="https://zalo.me/0904370010" target="_blank" class="float-btn float-zalo" title="Chat Zalo Tam Tân">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M24 4C12.95 4 4 11.83 4 21.48C4 26.68 6.84 31.33 11.31 34.5L9.36 41.87C9.17 42.59 9.87 43.19 10.54 42.86L18.8 38.75C20.46 39.27 22.2 39.54 24 39.54C35.05 39.54 44 31.71 44 22.06C44 12.41 35.05 4 24 4Z" fill="#0068FF"/></svg>
+        </a>
+        <a href="https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/" target="_blank" class="float-btn float-fb" title="Ghé thăm Fanpage">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="tel:0904370010" class="float-btn float-phone" title="Gọi Hotline 0904.370.010">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </a>
     </div>
 
-    <!-- MODAL REVIEW CHI TIẾT SẢN PHẨM / DỊCH VỤ IN -->
-    <div class="modal-overlay" id="productDetailModal">
-        <div class="neon-wrapper modal-neon-box detail-modal-wrapper always-active">
-            <div class="neon-ring"></div>
-            
-            <div class="ios-modal product-detail-card">
-                <div class="close-ios" id="closeDetailModal">✕</div>
-
-                <!-- CỘT TRÁI: HÌNH ẢNH MẪU THỰC TẾ -->
-                <div class="detail-img-col">
-                    <img id="detailMainImg" src="images/item8.jpg" alt="Mẫu In Tam Tân">
-                </div>
-
-                <!-- CỘT PHẢI: THÔNG TIN CHI TIẾT & BÁO GIÁ -->
-                <div class="detail-info-col">
-                    <div class="detail-badge">✨ CHI TIẾT DỊCH VỤ IN</div>
-                    <h2 id="detailTitle">Giá Cuốn Tam Tân</h2>
-                    <p id="detailDesc" class="detail-description">
-                        Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp.
-                    </p>
-
-                    <!-- ĐẶC ĐIỂM KỸ THUẬT VẮT TẮT -->
-                    <div class="detail-specs">
-                        <div class="spec-item">
-                            <span class="spec-label">Chất liệu:</span>
-                            <span id="specMaterial" class="spec-val">Nhôm hợp kim cao cấp / Decal PP</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Kích thước:</span>
-                            <span id="specSize" class="spec-val">60x160cm / 80x200cm</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Thời gian:</span>
-                            <span id="specTime" class="spec-val">Lấy ngay trong ngày</span>
-                        </div>
-                    </div>
-
-                    <!-- CHÂN MODAL & NÚT ĐẶT IN -->
-                    <div class="detail-footer">
-                        <div class="brand-tag">🖨️ In Tam Tân</div>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <a id="detailOrderBtn" href="https://zalo.me/0904370010" target="_blank" class="ios-submit-btn btn-blue detail-btn">
-                                Đặt In Ngay
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL VIDEO -->
-    <div class="modal-overlay" id="videoModal">
-        <div class="video-modal-card">
-            <span class="close-ios" id="closeVideoModal">✕</span>
-            <div class="ratio ratio-16x9">
-                <iframe id="videoIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL TÀI KHOẢN DUAL-PANEL CHUẨN MẪU (BỌC KHUNG NEON RING XOAY 360) -->
+    <!-- MODAL TÀI KHOẢN DUAL-PANEL -->
     <div class="modal-overlay" id="authModal">
-        <div class="neon-wrapper modal-neon-box always-active">
-            <div class="neon-ring"></div>
-            
+        <div class="modal-glass-box">
             <div class="ios-modal auth-dual-container" id="authDualContainer">
                 <div class="close-ios" id="closeAuthModal">✕</div>
 
-                <!-- CỘT TRÁI: ĐĂNG NHẬP -->
                 <div class="auth-panel auth-login-panel">
                     <div class="panel-header">
                         <span class="sub-label">CHÀO MỪNG BẠN TRỞ LẠI</span>
@@ -860,152 +868,87 @@
                         <p>Hệ thống hóa đơn nội bộ Tam Tân</p>
                     </div>
 
-                    <!-- Tra cứu hóa đơn -->
-                    <div class="neon-wrapper full-width-btn mb-12">
-                        <div class="neon-ring"></div>
-                        <a href="hoadonintamtan.html" class="ios-submit-btn btn-green">
-                            🧾 TRA CỨU HOÁ ĐƠN TAM TÂN
-                        </a>
-                    </div>
+                    <a href="hoadonintamtan.html" class="ios-submit-btn btn-green mb-12">
+                        🧾 Tra Cứu Hoá Đơn Tam Tân
+                    </a>
 
                     <form id="authLoginForm" onsubmit="return false;">
                         <div class="form-group-ios">
                             <label>Email tài khoản</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="authEmail" placeholder="name@domain.com" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="authEmail" placeholder="name@domain.com" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Mật khẩu</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="password" id="authPassword" placeholder="••••••••" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="password" id="authPassword" placeholder="••••••••" required autocomplete="off">
                             </div>
                         </div>
-
                         <div class="auth-options">
                             <label class="remember-me">
                                 <input type="checkbox" id="rememberMe">
-                                <span>Remember me</span>
+                                <span>Ghi nhớ tôi</span>
                             </label>
-                            <a href="#" id="forgotPasswordBtn" class="forgot-link">Quên Mật Khẩu?</a>
+                            <a href="#" id="forgotPasswordBtn" class="forgot-link">Quên mật khẩu?</a>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mb-12">
-                            <div class="neon-ring"></div>
-                            <button type="submit" id="submitAuthBtn" class="ios-submit-btn btn-blue">
-                                Đăng Nhập
-                            </button>
-                        </div>
+                        <button type="submit" id="submitAuthBtn" class="ios-submit-btn btn-dark mb-12">Đăng Nhập</button>
                     </form>
 
                     <div class="divider"><span>Hoặc đăng nhập nhanh</span></div>
 
-                    <!-- Google Auth -->
-                    <div class="neon-wrapper full-width-btn">
-                        <div class="neon-ring"></div>
-                        <button class="ios-submit-btn btn-white" id="googleAuthBtn">
-                            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-                            Tiếp tục với Google
-                        </button>
-                    </div>
+                    <button class="ios-submit-btn btn-white" id="googleAuthBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                        Tiếp tục với Google
+                    </button>
 
-                    <!-- Chuyển sang Đăng ký trên Mobile -->
                     <div class="switch-mobile-view">
                         Chưa có tài khoản? <a href="#" id="switchToRegisterMobile">Đăng ký ngay</a>
                     </div>
                 </div>
 
-                <!-- CỘT PHẢI: ĐĂNG KÝ -->
                 <div class="auth-panel auth-register-panel">
                     <div class="panel-header">
                         <span class="sub-label">ĐĂNG KÝ</span>
                         <h2>Đăng ký mới</h2>
                         <p>Tạo tài khoản quản lý yêu cầu VAT</p>
                     </div>
-
                     <form id="authRegisterForm" onsubmit="return false;">
                         <div class="form-group-ios">
                             <label>Họ và Tên</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="text" id="regName" placeholder="intamtan" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="text" id="regName" placeholder="intamtan" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Số Zalo</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="tel" id="regPhone" placeholder="09xxxxxxx" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="tel" id="regPhone" placeholder="09xxxxxxx" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Email đăng ký</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="regEmail" placeholder="abc@gmail.com" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="email" id="regEmail" placeholder="abc@gmail.com" required autocomplete="off"></div>
                         </div>
-
                         <div class="form-group-ios">
                             <label>Mật khẩu</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required autocomplete="off">
-                                </div>
-                            </div>
+                            <div class="ios-input-box"><input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required autocomplete="off"></div>
                         </div>
-
-                        <div class="neon-wrapper full-width-btn mt-10">
-                            <div class="neon-ring"></div>
-                            <button type="submit" id="submitRegBtn" class="ios-submit-btn btn-blue">
-                                Đăng Ký
-                            </button>
-                        </div>
+                        <button type="submit" id="submitRegBtn" class="ios-submit-btn btn-dark mt-10">Đăng Ký</button>
                     </form>
-
-                    <!-- Chuyển sang Đăng nhập trên Mobile -->
                     <div class="switch-mobile-view">
                         Đã có tài khoản? <a href="#" id="switchToLoginMobile">Đăng nhập</a>
                     </div>
                 </div>
 
-                <!-- BANNER TRUỢT CHUYỂN ĐỔI CHUNG CẢ HAI CỘT -->
                 <div class="auth-overlay-container">
                     <div class="auth-overlay-panel overlay-left">
                         <h2>Đã có tài khoản?</h2>
                         <p>Đăng nhập để kiểm tra tình trạng xuất hóa đơn đỏ của bạn.</p>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <button class="ios-submit-btn btn-outline" id="switchToLogin">Đăng Nhập</button>
-                        </div>
+                        <button class="ios-submit-btn btn-outline-light" id="switchToLogin">Đăng Nhập</button>
                     </div>
-
                     <div class="auth-overlay-panel overlay-right">
                         <h2>Tạo tài khoản mới?</h2>
                         <p>Đăng ký tài khoản để dễ dàng đặt in và tra cứu lịch sử hóa đơn.</p>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <button class="ios-submit-btn btn-outline" id="switchToRegister">Đăng Ký</button>
-                        </div>
+                        <button class="ios-submit-btn btn-outline-light" id="switchToRegister">Đăng Ký</button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
