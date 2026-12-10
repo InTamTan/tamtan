@@ -365,15 +365,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const originalText = submitBtn.innerText;
             submitBtn.innerText = "Đang gửi phản hồi...";
             submitBtn.disabled = true;
-
+    
             const templateParams = {
-                from_name: document.getElementById('fbName').value.trim(),
+                name: document.getElementById('fbName').value.trim(),
                 email: document.getElementById('fbEmail').value.trim(),
-                message: document.getElementById('fbMessage').value.trim()
+                message: document.getElementById('fbMessage').value.trim(),
+                title: "Yêu cầu báo giá & phản hồi"
             };
-
+    
             try {
-                await emailjs.send("service_7d00hsc", "YOUR_TEMPLATE_ID", templateParams, "DZIF7NMoonp_glgr8");
+                await emailjs.send("service_7d00hsc", "template_8msvnwl", templateParams, "DZIF7NMoonp_glgr8");
                 alert("✅ Cảm ơn bạn! Yêu cầu báo giá và phản hồi đã được gửi thành công đến In Tam Tân.");
                 feedbackForm.reset();
             } catch (error) {
