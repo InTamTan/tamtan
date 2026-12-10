@@ -23,10 +23,12 @@
     <meta property="og:image" content="https://intamtan.net/images/logo-192.png?v=3" />
     <link rel="canonical" href="https://intamtan.net/" />
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#ff6600">
+    <meta name="theme-color" content="#f59e0b">
 
-    <!-- Fonts & CSS -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Fonts: Playfair Display (Serif cao cấp như mẫu 1) + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <!-- Thư viện EmailJS Browser -->
@@ -44,8 +46,8 @@
         gtag('config', 'G-GVYS28KKCF');
     </script>
 
-<!-- Schema.org Data Chuẩn LocalBusiness & Site Name -->
-<script type="application/ld+json">
+    <!-- Schema.org Data Chuẩn LocalBusiness & Site Name -->
+    <script type="application/ld+json">
     [
       {
         "@context": "https://schema.org",
@@ -98,37 +100,25 @@
 
 <body class="light-mode">
 
-    <!-- HEADER NAVIGATION -->
-    <header>
+    <!-- HEADER NAVIGATION NỔI DẠNG KÍNH MỜ (FLOATING PILL NAVBAR) -->
+    <header id="mainHeader">
         <a href="/" class="logo">
             <img src="images/logo-192.png?v=3" alt="In Tam Tân Logo" class="logo-img" onerror="this.style.display='none'">
-            <span>IN TAM TÂN</span>
+            <span>In Tam Tân</span>
         </a>
 
         <nav class="nav-container">
             <ul class="nav-links">
-                <!-- 1. TRANG CHỦ -->
                 <li class="nav-item">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="/">TRANG CHỦ</a>
-                    </div>
+                    <a href="/">Trang chủ</a>
                 </li>
 
-                <!-- 2. LIÊN HỆ -->
                 <li class="nav-item">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="lienheintamtan.html">LIÊN HỆ</a>
-                    </div>
+                    <a href="lienheintamtan.html">Liên hệ</a>
                 </li>
 
-                <!-- 3. GIỚI THIỆU -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">GIỚI THIỆU ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Giới thiệu <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="gioithieuintamtan.html">Giới Thiệu Chung <span class="badge">Tam Tân</span></a></li>
                         <li><a href="topcongtyintamtan.html">Top Công Ty Uy Tín <span class="badge">Tam Tân</span></a></li>
@@ -139,12 +129,8 @@
                     </ul>
                 </li>
 
-                <!-- 4. DANH MỤC SẢN PHẨM -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">DANH MỤC SẢN PHẨM ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Sản phẩm <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-submenu">
                             <a href="danhmucintamtan.html" class="submenu-toggle">In Nhanh Văn Phòng ▸</a>
@@ -199,12 +185,8 @@
                     </ul>
                 </li>
 
-                <!-- 5. MẪU HÀNG -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">MẪU HÀNG ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Mẫu hàng <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="giacuonnhuaintamtan.html">Giá Cuốn Tam Tân <span class="badge">Tam Tân</span></a></li>
                         <li><a href="giachuxintamtan.html">Giá Chữ X Tam Tân <span class="badge">Tam Tân</span></a></li>
@@ -217,12 +199,8 @@
                     </ul>
                 </li>
 
-                <!-- 6. BÁO GIÁ IN -->
                 <li class="nav-item dropdown">
-                    <div class="neon-wrapper">
-                        <div class="neon-ring"></div>
-                        <a href="#" class="dropdown-toggle">BÁO GIÁ IN ▾</a>
-                    </div>
+                    <a href="#" class="dropdown-toggle">Báo giá <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-header">In Cơ Bản</li>
                         <li><a href="intamtaninlaser.html">Báo Giá In Laser <span class="badge">Tam Tân</span></a></li>
@@ -247,413 +225,482 @@
         </nav>
 
         <div class="header-actions">
-            <!-- NÚT 3 GẠCH CHO MOBILE -->
             <button class="mobile-menu-toggle-btn" id="mobileMenuToggle" title="Mục lục">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
-            <!-- THANH TÌM KIẾM AESTHETIC VỚI VIỀN NEON -->
-            <div class="neon-wrapper search-container" id="searchContainer">
-                <div class="neon-ring"></div>
+            <div class="search-container" id="searchContainer">
                 <div class="search-box">
                     <button class="search-icon-btn" id="searchToggleBtn" title="Tìm kiếm">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     </button>
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search products..." autocomplete="off">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Tìm dịch vụ in..." autocomplete="off">
                 </div>
             </div>
 
-            <!-- Nút Theme Sáng/Tối -->
-            <div class="neon-wrapper">
-                <div class="neon-ring"></div>
-                <button class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển nền Sáng/Tối">
-                    <span id="themeIcon">☀️</span>
-                </button>
-            </div>
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển nền Sáng/Tối">
+                <span id="themeIcon">☀️</span>
+            </button>
 
-            <!-- Nút Tài Khoản / Chào Tên Đăng Ký -->
-            <div class="neon-wrapper">
-                <div class="neon-ring"></div>
-                <button class="auth-btn" id="openAuthModal">Tài Khoản</button>
-            </div>
+            <button class="auth-btn" id="openAuthModal">Tài Khoản</button>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <video class="hero-bg-video" autoplay loop muted playsinline>
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-little-girl-playing-with-toys-in-her-room-41527-large.mp4" type="video/mp4">
-        </video>
+    <!-- HERO SECTION PHONG CÁCH CINEMATIC ALPINE GOLDEN-HOUR (MẪU 1) -->
+    <section class="hero" id="heroSection">
+        <div class="hero-bg-layer" id="heroParallaxBg"></div>
+        <div class="hero-sun-glow"></div>
+        <div class="hero-atmosphere"></div>
+        <canvas id="heroParticles" class="hero-particles"></canvas>
+
         <div class="hero-content">
-            <div class="hero-subtitle">// IN TAM TÂN — DỊCH VỤ IN ẤN CHUYÊN NGHIỆP //</div>
-            <h1 class="hero-title">IN TAM TÂN — IN ẤN CHUYÊN NGHIỆP<br>GIẢI PHÁP TỐI ƯU</h1>
-            <p class="hero-desc">In Tam Tân có trụ sở chính tại Số 10 ngách 5 ngõ 360 La Thành,Ô Chợ Dừa,Thành phố Hà Nội chuyên in UV, in offset, in decal, card visit, với giá tốt nhất tại Hà Nội. Máy in hiện đại, gia công chuyên nghiệp, bảo hành uy tín.</p>
-            <a href="#collection" class="main-btn">DỊCH VỤ IN MỚI NHẤT</a>
+            <div class="hero-pill-badge reveal-up">
+                <span class="pulse-dot"></span> Trụ Sở Chính • Số 10, ngách 5, ngõ 360 Đê La Thành, Hà Nội
+            </div>
+            <h1 class="hero-title reveal-up" style="--delay: 0.1s;">In ấn tinh tế.<br>Sắc nét từng chi tiết.</h1>
+            <p class="hero-desc reveal-up" style="--delay: 0.2s;">
+                Xưởng in Tam Tân chuyên in UV phẳng/cuộn, in Offset, Decal PP, Standee, Card Visit và gia công sau in lấy ngay tại Hà Nội — chuẩn màu đồ họa, bền bỉ theo thời gian.
+            </p>
+            <div class="hero-cta-group reveal-up" style="--delay: 0.3s;">
+                <a href="#collection" class="pill-btn pill-primary">Khám phá dịch vụ</a>
+                <button type="button" id="heroWatchVideoBtn" class="pill-btn pill-glass">
+                    <span class="play-mini-icon">▶</span> Xem xưởng in
+                </button>
+            </div>
+        </div>
+
+        <!-- Thanh chỉ số uy tín nổi kính mờ chân Hero -->
+        <div class="hero-glass-strip reveal-up" style="--delay: 0.45s;">
+            <div class="strip-item">
+                <strong>In UV & Offset</strong>
+                <span>Máy in công nghiệp hiện đại</span>
+            </div>
+            <div class="strip-divider"></div>
+            <div class="strip-item">
+                <strong>Lấy ngay 2–4h</strong>
+                <span>Đáp ứng đơn gấp trong ngày</span>
+            </div>
+            <div class="strip-divider"></div>
+            <div class="strip-item">
+                <strong>Xuất VAT đầy đủ</strong>
+                <span>Hóa đơn điện tử nhanh chóng</span>
+            </div>
+            <div class="strip-divider"></div>
+            <div class="strip-item">
+                <strong>0904.370.010</strong>
+                <span>Tư vấn & gửi file qua Zalo</span>
+            </div>
         </div>
     </section>
 
-<!-- PRODUCT COLLECTION SECTION -->
-<section class="showcase" id="collection">
-    <div class="section-header">
-        <div>
-            <span>// DANH MỤC IN ẤN TẠI TAM TÂN</span>
-            <h2>SẢN PHẨM & DỊCH VỤ IN ẤN</h2>
-        </div>
-    </div>
-
-    <div class="grid-menu" id="productGrid">
-        <!-- 1. Giá Cuốn -->
-        <div class="menu-card" 
-             data-name="giá cuốn nhôm quảng cáo standee"
-             data-title="Giá Cuốn Tam Tân"
-             data-img="images/item8.jpg"
-             data-desc="Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp."
-             data-material="Nhôm hợp kim / Cốt nhựa ABS"
-             data-size="60x160cm - 80x200cm"
-             data-time="Lấy ngay trong 2-4 giờ">
-            <div class="img-wrapper position-relative">
-                <img src="images/item8.jpg" class="menu-img" alt="Giá Cuốn Tam Tân">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+    <!-- PRODUCT COLLECTION SECTION -->
+    <section class="showcase" id="collection">
+        <div class="section-header reveal-up">
+            <div>
+                <span class="section-eyebrow">DANH MỤC DỊCH VỤ TẠI TAM TÂN</span>
+                <h2>Sản Phẩm & Giải Pháp In Ấn</h2>
             </div>
-            <h3>Giá Cuốn Tam Tân</h3>
-            <p class="product-desc">Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp.</p>
+
+            <!-- Bộ lọc viên thuốc mượt mà -->
+            <div class="filter-pills" id="categoryFilters">
+                <button class="filter-pill active" data-filter="all">Tất cả (18)</button>
+                <button class="filter-pill" data-filter="quangcao">Standee & Quảng cáo</button>
+                <button class="filter-pill" data-filter="vanphong">In Văn phòng</button>
+                <button class="filter-pill" data-filter="uv">In UV & Formex</button>
+                <button class="filter-pill" data-filter="sukien">Kỷ yếu & Thẻ</button>
+            </div>
         </div>
 
-        <!-- 2. Giá Chữ X -->
-        <div class="menu-card" 
-             data-name="giá chữ x cường lực standee"
-             data-title="Giá Chữ X Cường Lực"
-             data-img="images/item4.jpg"
-             data-desc="Khung chân chữ X bằng sắt sơn tĩnh điện kết hợp vòng nhựa cao cấp, độ bền cao, chịu lực gió tốt ngoài trời."
-             data-material="Sắt sơn tĩnh điện & Đàn hồi"
-             data-size="60x160cm - 80x180cm"
-             data-time="Có sẵn giao ngay">
-            <div class="img-wrapper position-relative">
-                <img src="images/item4.jpg" class="menu-img" alt="Giá Chữ X Tam Tân">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+        <div class="grid-menu" id="productGrid">
+            <!-- 1. Giá Cuốn -->
+            <div class="menu-card reveal-up" data-category="quangcao"
+                 data-name="giá cuốn nhôm quảng cáo standee"
+                 data-title="Giá Cuốn Tam Tân"
+                 data-img="images/item8.jpg"
+                 data-desc="Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp."
+                 data-material="Nhôm hợp kim / Cốt nhựa ABS"
+                 data-size="60x160cm - 80x200cm"
+                 data-time="Lấy ngay trong 2-4 giờ">
+                <div class="img-wrapper position-relative">
+                    <img src="images/item8.jpg" class="menu-img" alt="Giá Cuốn Tam Tân" loading="lazy">
+                    <span class="card-tag">Quảng cáo</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>Giá Cuốn Tam Tân</h3>
+                <p class="product-desc">Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp.</p>
+                <div class="card-meta"><span>Lấy ngay 2-4h</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>Giá Chữ X Tam Tân</h3>
-            <p class="product-desc">Khung chân chữ X bằng sắt sơn tĩnh điện kết hợp vòng nhựa cao cấp, độ bền cao, chịu lực gió tốt ngoài trời.</p>
-        </div>
 
-        <!-- 3. Standee Sắt 2 Mặt -->
-        <div class="menu-card" 
-             data-name="standee sắt 80x170 bạt pp formex"
-             data-title="Standee Sắt 80x170 Nhập Khẩu"
-             data-img="images/item2.jpg"
-             data-desc="Khung sắt hộp gia công chắc chắn, chèn tấm Formex in PP hiển thị hình ảnh 2 mặt sắc nét, bền đẹp lâu dài."
-             data-material="Khung Sắt Hộp + Formex 5mm"
-             data-size="80x170cm"
-             data-time="Sản xuất 1 ngày">
-            <div class="img-wrapper position-relative">
-                <img src="images/item2.jpg" class="menu-img" alt="Standee Sắt 80x170">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 2. Giá Chữ X -->
+            <div class="menu-card reveal-up" data-category="quangcao"
+                 data-name="giá chữ x cường lực standee"
+                 data-title="Giá Chữ X Cường Lực"
+                 data-img="images/item4.jpg"
+                 data-desc="Khung chân chữ X bằng sắt sơn tĩnh điện kết hợp vòng nhựa cao cấp, độ bền cao, chịu lực gió tốt ngoài trời."
+                 data-material="Sắt sơn tĩnh điện & Đàn hồi"
+                 data-size="60x160cm - 80x180cm"
+                 data-time="Có sẵn giao ngay">
+                <div class="img-wrapper position-relative">
+                    <img src="images/item4.jpg" class="menu-img" alt="Giá Chữ X Tam Tân" loading="lazy">
+                    <span class="card-tag">Quảng cáo</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>Giá Chữ X Tam Tân</h3>
+                <p class="product-desc">Khung chân chữ X bằng sắt sơn tĩnh điện kết hợp vòng nhựa cao cấp, độ bền cao, chịu lực gió tốt ngoài trời.</p>
+                <div class="card-meta"><span>Có sẵn giao ngay</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>Standee Sắt 80x170</h3>
-            <p class="product-desc">Khung sắt hộp gia công chắc chắn, chèn tấm Formex in PP hiển thị hình ảnh 2 mặt sắc nét, bền đẹp lâu dài.</p>
-        </div>
 
-        <!-- 4. In Danh Thiếp -->
-        <div class="menu-card" 
-             data-name="in danh thiếp namecard card visit c300"
-             data-title="In Danh Thiếp / Namecard C300"
-             data-img="images/item7.jpg"
-             data-desc="Giấy Couches 300gsm cao cấp, in offset chuẩn màu đồ họa, cán mờ 2 mặt chống nước và sang trọng."
-             data-material="Giấy Couches 300gsm Cán Mờ"
-             data-size="9.0 x 5.4 cm"
-             data-time="Giao hàng sau 1 - 2 ngày">
-            <div class="img-wrapper position-relative">
-                <img src="images/item7.jpg" class="menu-img" alt="In Danh Thiếp - Namecard">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 3. Standee Sắt 2 Mặt -->
+            <div class="menu-card reveal-up" data-category="quangcao"
+                 data-name="standee sắt 80x170 bạt pp formex"
+                 data-title="Standee Sắt 80x170 Nhập Khẩu"
+                 data-img="images/item2.jpg"
+                 data-desc="Khung sắt hộp gia công chắc chắn, chèn tấm Formex in PP hiển thị hình ảnh 2 mặt sắc nét, bền đẹp lâu dài."
+                 data-material="Khung Sắt Hộp + Formex 5mm"
+                 data-size="80x170cm"
+                 data-time="Sản xuất 1 ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="images/item2.jpg" class="menu-img" alt="Standee Sắt 80x170" loading="lazy">
+                    <span class="card-tag">Quảng cáo</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>Standee Sắt 80x170</h3>
+                <p class="product-desc">Khung sắt hộp gia công chắc chắn, chèn tấm Formex in PP hiển thị hình ảnh 2 mặt sắc nét, bền đẹp lâu dài.</p>
+                <div class="card-meta"><span>Sản xuất 1 ngày</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Danh Thiếp - Namecard</h3>
-            <p class="product-desc">Giấy Couches 300gsm cao cấp, in offset chuẩn màu đồ họa, cán mờ 2 mặt chống nước và sang trọng.</p>
-        </div>
 
-        <!-- 5. In Tờ Rơi -->
-        <div class="menu-card" 
-             data-name="in tờ rơi tờ gấp flyers brochure catalogue"
-             data-title="In Tờ Rơi - Flyer Chất Lượng Cao"
-             data-img="images/item11.jpg"
-             data-desc="Công nghệ in laser kỹ thuật số siêu sắc nét, màu sắc tươi sáng, hỗ trợ gia công gấp nếp giao ngay trong ngày."
-             data-material="Giấy C150 / C200 / C250"
-             data-size="A4, A5, A6"
-             data-time="Lấy ngay trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="images/item11.jpg" class="menu-img" alt="In Tờ Rơi - Flyer">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 4. In Danh Thiếp -->
+            <div class="menu-card reveal-up" data-category="vanphong"
+                 data-name="in danh thiếp namecard card visit c300"
+                 data-title="In Danh Thiếp / Namecard C300"
+                 data-img="images/item7.jpg"
+                 data-desc="Giấy Couches 300gsm cao cấp, in offset chuẩn màu đồ họa, cán mờ 2 mặt chống nước và sang trọng."
+                 data-material="Giấy Couches 300gsm Cán Mờ"
+                 data-size="9.0 x 5.4 cm"
+                 data-time="Giao hàng sau 1 - 2 ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="images/item7.jpg" class="menu-img" alt="In Danh Thiếp - Namecard" loading="lazy">
+                    <span class="card-tag">Văn phòng</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Danh Thiếp - Namecard</h3>
+                <p class="product-desc">Giấy Couches 300gsm cao cấp, in offset chuẩn màu đồ họa, cán mờ 2 mặt chống nước và sang trọng.</p>
+                <div class="card-meta"><span>1 - 2 ngày</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Tờ Rơi - Flyer</h3>
-            <p class="product-desc">Công nghệ in laser kỹ thuật số siêu sắc nét, màu sắc tươi sáng, hỗ trợ gia công gấp nếp giao ngay trong ngày.</p>
-        </div>
 
-        <!-- 6. In Tem Nhãn -->
-        <div class="menu-card" 
-             data-name="in tem nhãn sticker decal nhựa trong"
-             data-title="In Tem Nhãn Sticker Cắt Cụm"
-             data-img="images/item1.jpg"
-             data-desc="In decal giấy, decal nhựa trong suốt, bế demi cắt thành phẩm chi tiết theo đúng hình dáng logo yêu cầu."
-             data-material="Decal Nhựa / Decal Trong / Giấy"
-             data-size="Kích thước tùy chỉnh"
-             data-time="Lấy nhanh 2 - 4 giờ">
-            <div class="img-wrapper position-relative">
-                <img src="images/item1.jpg" class="menu-img" alt="In Tem Nhãn - Sticker">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 5. In Tờ Rơi -->
+            <div class="menu-card reveal-up" data-category="vanphong"
+                 data-name="in tờ rơi tờ gấp flyers brochure catalogue"
+                 data-title="In Tờ Rơi - Flyer Chất Lượng Cao"
+                 data-img="images/item11.jpg"
+                 data-desc="Công nghệ in laser kỹ thuật số siêu sắc nét, màu sắc tươi sáng, hỗ trợ gia công gấp nếp giao ngay trong ngày."
+                 data-material="Giấy C150 / C200 / C250"
+                 data-size="A4, A5, A6"
+                 data-time="Lấy ngay trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="images/item11.jpg" class="menu-img" alt="In Tờ Rơi - Flyer" loading="lazy">
+                    <span class="card-tag">Văn phòng</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Tờ Rơi - Flyer</h3>
+                <p class="product-desc">Công nghệ in laser kỹ thuật số siêu sắc nét, màu sắc tươi sáng, hỗ trợ gia công gấp nếp giao ngay trong ngày.</p>
+                <div class="card-meta"><span>Lấy ngay</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Tem Nhãn - Sticker</h3>
-            <p class="product-desc">In decal giấy, decal nhựa trong suốt, bế demi cắt thành phẩm chi tiết theo đúng hình dáng logo yêu cầu.</p>
-        </div>
 
-        <!-- 7. In Phong Bì -->
-        <div class="menu-card" 
-             data-name="in phong bì bao thư a4 a5 a6"
-             data-title="In Phong Bì Thư Chuyên Nghiệp"
-             data-img="img/phongbi3.png"
-             data-desc="In phong bì các khổ A6, A5, A4 chất liệu giấy fort trắng sáng, thiết kế sang trọng lịch sự cho doanh nghiệp."
-             data-material="Giấy Ford 120gsm - 140gsm"
-             data-size="Khổ A4, A5, A6 tiêu chuẩn"
-             data-time="Lấy ngay trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/phongbi3.png" class="menu-img" alt="In Phong Bì">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 6. In Tem Nhãn -->
+            <div class="menu-card reveal-up" data-category="quangcao"
+                 data-name="in tem nhãn sticker decal nhựa trong"
+                 data-title="In Tem Nhãn Sticker Cắt Cụm"
+                 data-img="images/item1.jpg"
+                 data-desc="In decal giấy, decal nhựa trong suốt, bế demi cắt thành phẩm chi tiết theo đúng hình dáng logo yêu cầu."
+                 data-material="Decal Nhựa / Decal Trong / Giấy"
+                 data-size="Kích thước tùy chỉnh"
+                 data-time="Lấy nhanh 2 - 4 giờ">
+                <div class="img-wrapper position-relative">
+                    <img src="images/item1.jpg" class="menu-img" alt="In Tem Nhãn - Sticker" loading="lazy">
+                    <span class="card-tag">Tem nhãn</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Tem Nhãn - Sticker</h3>
+                <p class="product-desc">In decal giấy, decal nhựa trong suốt, bế demi cắt thành phẩm chi tiết theo đúng hình dáng logo yêu cầu.</p>
+                <div class="card-meta"><span>Lấy nhanh 2-4h</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Phong Bì Thư</h3>
-            <p class="product-desc">In phong bì các khổ A6, A5, A4 chất liệu giấy fort trắng sáng, thiết kế sang trọng lịch sự cho doanh nghiệp.</p>
-        </div>
 
-        <!-- 8. In Decal PP -->
-        <div class="menu-card" 
-             data-name="in decal pp trong nhà ngoài trời"
-             data-title="In Decal PP Cán Màng Sắc Nét"
-             data-img="img/decanpp.jpg"
-             data-desc="In decal PP có keo hoặc không keo, cán màng bóng/mờ bảo vệ, ứng dụng dán kính, làm poster, standee trưng bày."
-             data-material="Decal PP Kỹ Thuật Số Cao Cấp"
-             data-size="Khổ lớn tùy chỉnh"
-             data-time="Lấy ngay trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/decanpp.jpg" class="menu-img" alt="In Decal PP">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 7. In Phong Bì -->
+            <div class="menu-card reveal-up" data-category="vanphong"
+                 data-name="in phong bì bao thư a4 a5 a6"
+                 data-title="In Phong Bì Thư Chuyên Nghiệp"
+                 data-img="img/phongbi3.png"
+                 data-desc="In phong bì các khổ A6, A5, A4 chất liệu giấy fort trắng sáng, thiết kế sang trọng lịch sự cho doanh nghiệp."
+                 data-material="Giấy Ford 120gsm - 140gsm"
+                 data-size="Khổ A4, A5, A6 tiêu chuẩn"
+                 data-time="Lấy ngay trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/phongbi3.png" class="menu-img" alt="In Phong Bì" loading="lazy">
+                    <span class="card-tag">Văn phòng</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Phong Bì Thư</h3>
+                <p class="product-desc">In phong bì các khổ A6, A5, A4 chất liệu giấy fort trắng sáng, thiết kế sang trọng lịch sự cho doanh nghiệp.</p>
+                <div class="card-meta"><span>Lấy ngay</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Decal PP Quảng Cáo</h3>
-            <p class="product-desc">In decal PP có keo hoặc không keo, cán màng bóng/mờ bảo vệ, ứng dụng dán kính, làm poster, standee trưng bày.</p>
-        </div>
 
-        <!-- 9. In Catalogue / Brochure -->
-        <div class="menu-card" 
-             data-name="in catalogue brochure giới thiệu sản phẩm"
-             data-title="In Catalogue & Brochure"
-             data-img="img/catalog.jpg"
-             data-desc="Catalogue giới thiệu doanh nghiệp sắc nét, ghim giữa hoặc khâu keo gáy chắc chắn, giấy couches cao cấp."
-             data-material="Giấy Couches C150 - C300"
-             data-size="Khổ A4, A5"
-             data-time="Giao hàng 2 - 3 ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/catalog.jpg" class="menu-img" alt="In Catalogue">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 8. In Decal PP -->
+            <div class="menu-card reveal-up" data-category="quangcao"
+                 data-name="in decal pp trong nhà ngoài trời"
+                 data-title="In Decal PP Cán Màng Sắc Nét"
+                 data-img="img/decanpp.jpg"
+                 data-desc="In decal PP có keo hoặc không keo, cán màng bóng/mờ bảo vệ, ứng dụng dán kính, làm poster, standee trưng bày."
+                 data-material="Decal PP Kỹ Thuật Số Cao Cấp"
+                 data-size="Khổ lớn tùy chỉnh"
+                 data-time="Lấy ngay trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/decanpp.jpg" class="menu-img" alt="In Decal PP" loading="lazy">
+                    <span class="card-tag">Quảng cáo</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Decal PP Quảng Cáo</h3>
+                <p class="product-desc">In decal PP có keo hoặc không keo, cán màng bóng/mờ bảo vệ, ứng dụng dán kính, làm poster, standee trưng bày.</p>
+                <div class="card-meta"><span>Lấy ngay</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Catalogue - Brochure</h3>
-            <p class="product-desc">Catalogue giới thiệu doanh nghiệp sắc nét, ghim giữa hoặc khâu keo gáy chắc chắn, giấy couches cao cấp.</p>
-        </div>
 
-        <!-- 10. In Thẻ Nhựa -->
-        <div class="menu-card" 
-             data-name="in thẻ nhựa pvc 4 lớp thẻ vip thẻ nhân viên"
-             data-title="In Thẻ Nhựa PVC 4 Lớp"
-             data-img="img/thenhua.jpg"
-             data-desc="Thẻ nhựa nhân viên, thẻ hội viên VIP chống nước tuyệt đối, độ bền cao, ép cao tần sắc nét."
-             data-material="Nhựa PVC 4 lớp cao cấp"
-             data-size="86 x 54 mm (Tiêu chuẩn ATM)"
-             data-time="Lấy ngay 1 - 2 ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/thenhua.jpg" class="menu-img" alt="In Thẻ Nhựa">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 9. In Catalogue / Brochure -->
+            <div class="menu-card reveal-up" data-category="vanphong"
+                 data-name="in catalogue brochure giới thiệu sản phẩm"
+                 data-title="In Catalogue & Brochure"
+                 data-img="img/catalog.jpg"
+                 data-desc="Catalogue giới thiệu doanh nghiệp sắc nét, ghim giữa hoặc khâu keo gáy chắc chắn, giấy couches cao cấp."
+                 data-material="Giấy Couches C150 - C300"
+                 data-size="Khổ A4, A5"
+                 data-time="Giao hàng 2 - 3 ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/catalog.jpg" class="menu-img" alt="In Catalogue" loading="lazy">
+                    <span class="card-tag">Văn phòng</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Catalogue - Brochure</h3>
+                <p class="product-desc">Catalogue giới thiệu doanh nghiệp sắc nét, ghim giữa hoặc khâu keo gáy chắc chắn, giấy couches cao cấp.</p>
+                <div class="card-meta"><span>2 - 3 ngày</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Thẻ Nhựa PVC</h3>
-            <p class="product-desc">Thẻ nhựa nhân viên, thẻ hội viên VIP chống nước tuyệt đối, độ bền cao, ép cao tần sắc nét.</p>
-        </div>
 
-        <!-- 11. In Tranh Canvas -->
-        <div class="menu-card" 
-             data-name="in tranh canvas treo tường poster nghệ thuật"
-             data-title="In Tranh Canvas Khung Gỗ"
-             data-img="img/tranhcanvas.jpeg"
-             data-desc="Tranh canvas vải bố nghệ thuật căng khung gỗ hoàn thiện, màu sắc chân thực, trang trí văn phòng và nhà ở."
-             data-material="Vải Canvas & Khung gỗ thông"
-             data-size="Kích thước theo yêu cầu"
-             data-time="Lấy ngay trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/tranhcanvas.jpeg" class="menu-img" alt="In Tranh Canvas">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 10. In Thẻ Nhựa -->
+            <div class="menu-card reveal-up" data-category="sukien"
+                 data-name="in thẻ nhựa pvc 4 lớp thẻ vip thẻ nhân viên"
+                 data-title="In Thẻ Nhựa PVC 4 Lớp"
+                 data-img="img/thenhua.jpg"
+                 data-desc="Thẻ nhựa nhân viên, thẻ hội viên VIP chống nước tuyệt đối, độ bền cao, ép cao tần sắc nét."
+                 data-material="Nhựa PVC 4 lớp cao cấp"
+                 data-size="86 x 54 mm (Tiêu chuẩn ATM)"
+                 data-time="Lấy ngay 1 - 2 ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/thenhua.jpg" class="menu-img" alt="In Thẻ Nhựa" loading="lazy">
+                    <span class="card-tag">Thẻ PVC</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Thẻ Nhựa PVC</h3>
+                <p class="product-desc">Thẻ nhựa nhân viên, thẻ hội viên VIP chống nước tuyệt đối, độ bền cao, ép cao tần sắc nét.</p>
+                <div class="card-meta"><span>1 - 2 ngày</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Tranh Canvas</h3>
-            <p class="product-desc">Tranh canvas vải bố nghệ thuật căng khung gỗ hoàn thiện, màu sắc chân thực, trang trí văn phòng và nhà ở.</p>
-        </div>
 
-        <!-- 12. In Thiệp Cưới -->
-        <div class="menu-card" 
-             data-name="in thiệp cưới wedding card giấy mỹ thuật"
-             data-title="In Thiệp Cưới Cao Cấp"
-             data-img="img/thiepcuoi.jpg"
-             data-desc="Thiệp cưới giấy mỹ thuật sang trọng, hỗ trợ ép kim, dập nổi và cắt laser tinh xảo, lấy ngay nhanh chóng."
-             data-material="Giấy Mỹ Thuật Cao Cấp"
-             data-size="Kích thước tiêu chuẩn"
-             data-time="Lấy ngay hoặc trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/thiepcuoi.jpg" class="menu-img" alt="In Thiệp Cưới">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 11. In Tranh Canvas -->
+            <div class="menu-card reveal-up" data-category="uv"
+                 data-name="in tranh canvas treo tường poster nghệ thuật"
+                 data-title="In Tranh Canvas Khung Gỗ"
+                 data-img="img/tranhcanvas.jpeg"
+                 data-desc="Tranh canvas vải bố nghệ thuật căng khung gỗ hoàn thiện, màu sắc chân thực, trang trí văn phòng và nhà ở."
+                 data-material="Vải Canvas & Khung gỗ thông"
+                 data-size="Kích thước theo yêu cầu"
+                 data-time="Lấy ngay trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/tranhcanvas.jpeg" class="menu-img" alt="In Tranh Canvas" loading="lazy">
+                    <span class="card-tag">Nghệ thuật</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Tranh Canvas</h3>
+                <p class="product-desc">Tranh canvas vải bố nghệ thuật căng khung gỗ hoàn thiện, màu sắc chân thực, trang trí văn phòng và nhà ở.</p>
+                <div class="card-meta"><span>Lấy ngay</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Thiệp Cưới</h3>
-            <p class="product-desc">Thiệp cưới giấy mỹ thuật sang trọng, hỗ trợ ép kim, dập nổi và cắt laser tinh xảo, lấy ngay nhanh chóng.</p>
-        </div>
 
-        <!-- 13. In Kẹp File - Folder -->
-        <div class="menu-card" 
-             data-name="in kẹp file folder tài liệu công ty"
-             data-title="In Kẹp File / Folder Doanh Nghiệp"
-             data-img="img/kepfile.jpg"
-             data-desc="In kẹp file tài liệu chứa hợp đồng, profile công ty giấy dày dặn cán mờ, tai cài namecard tiện lợi."
-             data-material="Giấy Couches 300gsm Cán Mờ"
-             data-size="Khổ A4 chứa tài liệu"
-             data-time="Giao hàng 1 - 2 ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/kepfile.jpg" class="menu-img" alt="In Kẹp File">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 12. In Thiệp Cưới -->
+            <div class="menu-card reveal-up" data-category="sukien"
+                 data-name="in thiệp cưới wedding card giấy mỹ thuật"
+                 data-title="In Thiệp Cưới Cao Cấp"
+                 data-img="img/thiepcuoi.jpg"
+                 data-desc="Thiệp cưới giấy mỹ thuật sang trọng, hỗ trợ ép kim, dập nổi và cắt laser tinh xảo, lấy ngay nhanh chóng."
+                 data-material="Giấy Mỹ Thuật Cao Cấp"
+                 data-size="Kích thước tiêu chuẩn"
+                 data-time="Lấy ngay hoặc trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/thiepcuoi.jpg" class="menu-img" alt="In Thiệp Cưới" loading="lazy">
+                    <span class="card-tag">Sự kiện</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Thiệp Cưới</h3>
+                <p class="product-desc">Thiệp cưới giấy mỹ thuật sang trọng, hỗ trợ ép kim, dập nổi và cắt laser tinh xảo, lấy ngay nhanh chóng.</p>
+                <div class="card-meta"><span>Trong ngày</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Kẹp File - Folder</h3>
-            <p class="product-desc">In kẹp file tài liệu chứa hợp đồng, profile công ty giấy dày dặn cán mờ, tai cài namecard tiện lợi.</p>
-        </div>
 
-        <!-- 14. In Kỷ Yếu & Photobook -->
-        <div class="menu-card" 
-             data-name="in kỷ yếu photobook lưu niệm lớp học"
-             data-title="In Kỷ Yếu & Photobook Kỷ Niệm"
-             data-img="img/kyyeu.jpg"
-             data-desc="In sách kỷ yếu lưu niệm trường lớp, bìa cứng sang trọng, giấy chống lóa cao cấp sắc nét từng chi tiết."
-             data-material="Giấy ảnh cao cấp & Bìa cứng"
-             data-size="Khổ A4, A3, vuông 30x30"
-             data-time="Sản xuất 2 - 3 ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/kyyeu.jpg" class="menu-img" alt="In Kỷ Yếu">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 13. In Kẹp File - Folder -->
+            <div class="menu-card reveal-up" data-category="vanphong"
+                 data-name="in kẹp file folder tài liệu công ty"
+                 data-title="In Kẹp File / Folder Doanh Nghiệp"
+                 data-img="img/kepfile.jpg"
+                 data-desc="In kẹp file tài liệu chứa hợp đồng, profile công ty giấy dày dặn cán mờ, tai cài namecard tiện lợi."
+                 data-material="Giấy Couches 300gsm Cán Mờ"
+                 data-size="Khổ A4 chứa tài liệu"
+                 data-time="Giao hàng 1 - 2 ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/kepfile.jpg" class="menu-img" alt="In Kẹp File" loading="lazy">
+                    <span class="card-tag">Văn phòng</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Kẹp File - Folder</h3>
+                <p class="product-desc">In kẹp file tài liệu chứa hợp đồng, profile công ty giấy dày dặn cán mờ, tai cài namecard tiện lợi.</p>
+                <div class="card-meta"><span>1 - 2 ngày</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Kỷ Yếu - Photobook</h3>
-            <p class="product-desc">In sách kỷ yếu lưu niệm trường lớp, bìa cứng sang trọng, giấy chống lóa cao cấp sắc nét từng chi tiết.</p>
-        </div>
 
-        <!-- 15. In UV Phẳng Cao Cấp -->
-        <div class="menu-card" 
-             data-name="in uv phẳng mica gỗ formex kính"
-             data-title="In UV Phẳng Trực Tiếp Lấy Ngay"
-             data-img="img/test3.jpg"
-             data-desc="Công nghệ in UV phẳng trực tiếp trên mọi chất liệu mica, kính, gỗ, formex cho độ bền màu tuyệt hảo ngoài trời."
-             data-material="In trực tiếp trên Mica / Gỗ / Kính"
-             data-size="Khổ lớn theo yêu cầu"
-             data-time="Lấy ngay trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/test3.jpg" class="menu-img" alt="In UV Phẳng">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 14. In Kỷ Yếu & Photobook -->
+            <div class="menu-card reveal-up" data-category="sukien"
+                 data-name="in kỷ yếu photobook lưu niệm lớp học"
+                 data-title="In Kỷ Yếu & Photobook Kỷ Niệm"
+                 data-img="img/kyyeu.jpg"
+                 data-desc="In sách kỷ yếu lưu niệm trường lớp, bìa cứng sang trọng, giấy chống lóa cao cấp sắc nét từng chi tiết."
+                 data-material="Giấy ảnh cao cấp & Bìa cứng"
+                 data-size="Khổ A4, A3, vuông 30x30"
+                 data-time="Sản xuất 2 - 3 ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/kyyeu.jpg" class="menu-img" alt="In Kỷ Yếu" loading="lazy">
+                    <span class="card-tag">Kỷ yếu</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Kỷ Yếu - Photobook</h3>
+                <p class="product-desc">In sách kỷ yếu lưu niệm trường lớp, bìa cứng sang trọng, giấy chống lóa cao cấp sắc nét từng chi tiết.</p>
+                <div class="card-meta"><span>2 - 3 ngày</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In UV Phẳng Lấy Ngay</h3>
-            <p class="product-desc">Công nghệ in UV phẳng trực tiếp trên mọi chất liệu mica, kính, gỗ, formex cho độ bền màu tuyệt hảo ngoài trời.</p>
-        </div>
 
-        <!-- 16. In Backlit Film Hộp Đèn -->
-        <div class="menu-card" 
-             data-name="in backlit film hộp đèn quảng cáo"
-             data-title="In Backlit Film Hộp Đèn"
-             data-img="img/inbacklit.jpg"
-             data-desc="In Backlit Film xuyên sáng cao cấp chuyên dụng cho hộp đèn quảng cáo tại trung tâm thương mại, showroom."
-             data-material="Chất liệu Backlit Film xuyên sáng"
-             data-size="Tùy chỉnh theo hộp đèn"
-             data-time="Lấy ngay trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/inbacklit.jpg" class="menu-img" alt="In Backlit Film">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 15. In UV Phẳng Cao Cấp -->
+            <div class="menu-card reveal-up" data-category="uv"
+                 data-name="in uv phẳng mica gỗ formex kính"
+                 data-title="In UV Phẳng Trực Tiếp Lấy Ngay"
+                 data-img="img/test3.jpg"
+                 data-desc="Công nghệ in UV phẳng trực tiếp trên mọi chất liệu mica, kính, gỗ, formex cho độ bền màu tuyệt hảo ngoài trời."
+                 data-material="In trực tiếp trên Mica / Gỗ / Kính"
+                 data-size="Khổ lớn theo yêu cầu"
+                 data-time="Lấy ngay trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/test3.jpg" class="menu-img" alt="In UV Phẳng" loading="lazy">
+                    <span class="card-tag">In UV</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In UV Phẳng Lấy Ngay</h3>
+                <p class="product-desc">Công nghệ in UV phẳng trực tiếp trên mọi chất liệu mica, kính, gỗ, formex cho độ bền màu tuyệt hảo ngoài trời.</p>
+                <div class="card-meta"><span>Lấy ngay</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Backlit Film</h3>
-            <p class="product-desc">In Backlit Film xuyên sáng cao cấp chuyên dụng cho hộp đèn quảng cáo tại trung tâm thương mại, showroom.</p>
-        </div>
 
-        <!-- 17. In Chứng Chỉ & Bằng Khen -->
-        <div class="menu-card" 
-             data-name="in chứng chỉ bằng khen giấy mỹ thuật"
-             data-title="In Chứng Chỉ & Bằng Khen"
-             data-img="img/certicate.png"
-             data-desc="In chứng chỉ, giấy khen trên giấy mỹ thuật cao cấp, hỗ trợ ép nhũ vàng sang trọng cho các trung tâm và trường học."
-             data-material="Giấy mỹ thuật dày dặn"
-             data-size="Khổ A4 tiêu chuẩn"
-             data-time="Lấy ngay trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/certicate.png" class="menu-img" alt="In Chứng Chỉ">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 16. In Backlit Film Hộp Đèn -->
+            <div class="menu-card reveal-up" data-category="quangcao"
+                 data-name="in backlit film hộp đèn quảng cáo"
+                 data-title="In Backlit Film Hộp Đèn"
+                 data-img="img/inbacklit.jpg"
+                 data-desc="In Backlit Film xuyên sáng cao cấp chuyên dụng cho hộp đèn quảng cáo tại trung tâm thương mại, showroom."
+                 data-material="Chất liệu Backlit Film xuyên sáng"
+                 data-size="Tùy chỉnh theo hộp đèn"
+                 data-time="Lấy ngay trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/inbacklit.jpg" class="menu-img" alt="In Backlit Film" loading="lazy">
+                    <span class="card-tag">Quảng cáo</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Backlit Film</h3>
+                <p class="product-desc">In Backlit Film xuyên sáng cao cấp chuyên dụng cho hộp đèn quảng cáo tại trung tâm thương mại, showroom.</p>
+                <div class="card-meta"><span>Lấy ngay</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Chứng Chỉ - Certificate</h3>
-            <p class="product-desc">In chứng chỉ, giấy khen trên giấy mỹ thuật cao cấp, hỗ trợ ép nhũ vàng sang trọng cho các trung tâm và trường học.</p>
-        </div>
 
-        <!-- 18. In Formex Cán PP -->
-        <div class="menu-card" 
-             data-name="in formex cán pp làm mô hình standee"
-             data-title="In Formex Cán PP Mô Hình"
-             data-img="img/formex.jpg"
-             data-desc="In PP bồi lên tấm Formex độ dày 3mm - 5mm, cắt bế theo hình nhân vật hoặc logo làm mô hình sự kiện check-in."
-             data-material="Tấm Formex 3mm/5mm + PP"
-             data-size="Kích thước tùy chỉnh linh hoạt"
-             data-time="Lấy ngay trong ngày">
-            <div class="img-wrapper position-relative">
-                <img src="img/formex.jpg" class="menu-img" alt="In Formex">
-                <button class="zoom-btn" title="Xem chi tiết dịch vụ">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
+            <!-- 17. In Chứng Chỉ & Bằng Khen -->
+            <div class="menu-card reveal-up" data-category="sukien"
+                 data-name="in chứng chỉ bằng khen giấy mỹ thuật"
+                 data-title="In Chứng Chỉ & Bằng Khen"
+                 data-img="img/certicate.png"
+                 data-desc="In chứng chỉ, giấy khen trên giấy mỹ thuật cao cấp, hỗ trợ ép nhũ vàng sang trọng cho các trung tâm và trường học."
+                 data-material="Giấy mỹ thuật dày dặn"
+                 data-size="Khổ A4 tiêu chuẩn"
+                 data-time="Lấy ngay trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/certicate.png" class="menu-img" alt="In Chứng Chỉ" loading="lazy">
+                    <span class="card-tag">Chứng chỉ</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Chứng Chỉ - Certificate</h3>
+                <p class="product-desc">In chứng chỉ, giấy khen trên giấy mỹ thuật cao cấp, hỗ trợ ép nhũ vàng sang trọng cho các trung tâm và trường học.</p>
+                <div class="card-meta"><span>Lấy ngay</span><span class="card-arrow">Chi tiết →</span></div>
             </div>
-            <h3>In Formex Cán PP</h3>
-            <p class="product-desc">In PP bồi lên tấm Formex độ dày 3mm - 5mm, cắt bế theo hình nhân vật hoặc logo làm mô hình sự kiện check-in.</p>
+
+            <!-- 18. In Formex Cán PP -->
+            <div class="menu-card reveal-up" data-category="uv"
+                 data-name="in formex cán pp làm mô hình standee"
+                 data-title="In Formex Cán PP Mô Hình"
+                 data-img="img/formex.jpg"
+                 data-desc="In PP bồi lên tấm Formex độ dày 3mm - 5mm, cắt bế theo hình nhân vật hoặc logo làm mô hình sự kiện check-in."
+                 data-material="Tấm Formex 3mm/5mm + PP"
+                 data-size="Kích thước tùy chỉnh linh hoạt"
+                 data-time="Lấy ngay trong ngày">
+                <div class="img-wrapper position-relative">
+                    <img src="img/formex.jpg" class="menu-img" alt="In Formex" loading="lazy">
+                    <span class="card-tag">Formex</span>
+                    <button class="zoom-btn" title="Xem chi tiết dịch vụ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                </div>
+                <h3>In Formex Cán PP</h3>
+                <p class="product-desc">In PP bồi lên tấm Formex độ dày 3mm - 5mm, cắt bế theo hình nhân vật hoặc logo làm mô hình sự kiện check-in.</p>
+                <div class="card-meta"><span>Lấy ngay</span><span class="card-arrow">Chi tiết →</span></div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <!-- SECTION VIDEO TRUYỀN THÔNG -->
-    <section id="video-modish" class="video-section">
+    <section id="video-modish" class="video-section reveal-up">
         <div class="container text-center">
-            <h3 class="section-title">VIDEO GIỚI THIỆU XƯỞNG IN TAM TÂN</h3>
-            <p class="section-sub">Quy trình in ấn hiện đại và gia công chuyên nghiệp tại hệ thống cửa hàng</p>
+            <span class="section-eyebrow">QUY TRÌNH SẢN XUẤT TRỰC TIẾP</span>
+            <h3 class="section-title">Video Giới Thiệu Xưởng In Tam Tân</h3>
+            <p class="section-sub">Hệ thống máy in UV, Offset và gia công sau in chuyên nghiệp ngay tại Trụ Sở Chính Đê La Thành</p>
             <div class="imageblock position-relative">
-                <img class="img-fluid video-banner" src="images/video.jpg" alt="Video Xưởng In Tam Tân">
-                <a type="button" id="playVideoBtn" class="play-btn position-absolute top-50 start-50 translate-middle">
+                <img class="img-fluid video-banner" src="images/video.jpg" alt="Video Xưởng In Tam Tân" loading="lazy">
+                <a type="button" id="playVideoBtn" class="play-btn">
                     <div class="play-icon-box">
                         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                     </div>
@@ -663,9 +710,10 @@
     </section>
 
     <!-- BẢN ĐỒ CỬA HÀNG -->
-    <section class="map-section">
+    <section class="map-section reveal-up">
         <div class="footer-map">
-            <h3>BẢN ĐỒ VỊ TRÍ</h3>
+            <span class="section-eyebrow">CHỈ ĐƯỜNG ĐẾN XƯỞNG</span>
+            <h3>Bản Đồ Vị Trí Trụ Sở Chính</h3>
             <div class="map-container">
                 <iframe 
                     src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7448.487390100704!2d105.823365!3d21.022933!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7745909f35%3A0x57fc5e42dc387660!2sIn%20Tam%20T%C3%A2n!5e0!3m2!1svi!2sus!4v1745381312355!5m2!1svi!2sus"
@@ -681,7 +729,7 @@
         <div class="footer-container">
             <div class="footer-grid">
                 
-                <!-- Cột 1: Thông tin Địa chỉ (Trụ sở chính):-->
+                <!-- Cột 1: Thông tin Địa chỉ -->
                 <div class="footer-col brand-col">
                     <div class="footer-logo">
                         <img src="images/logo-192.png?v=3" alt="In Tam Tân Logo" class="logo-img" onerror="this.style.display='none'">
@@ -708,92 +756,65 @@
 
                 <!-- Cột 2: Form phản hồi kết nối EmailJS -->
                 <div class="footer-col feedback-col">
-                    <h3 class="footer-col-title">YÊU CẦU BÁO GIÁ & PHẢN HỒI</h3>
+                    <h3 class="footer-col-title">Yêu Cầu Báo Giá & Phản Hồi</h3>
                     <p class="feedback-sub">Quý khách cần báo giá in ấn riêng hoặc gửi file thiết kế, vui lòng điền thông tin tin nhắn tại đây:</p>
                     
                     <form id="feedbackForm" class="feedback-form">
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="text" id="fbName" placeholder="Họ và tên khách hàng *" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="text" id="fbName" placeholder="Họ và tên khách hàng *" required autocomplete="off">
                             </div>
                         </div>
 
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="fbEmail" placeholder="Email nhận phản hồi *" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="fbEmail" placeholder="Email nhận phản hồi *" required autocomplete="off">
                             </div>
                         </div>
 
                         <div class="form-group-ios">
-                            <div class="neon-wrapper neon-input-wrapper textarea-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box ios-textarea-box">
-                                    <textarea id="fbMessage" rows="3" placeholder="Nhập quy cách in, kích thước, số lượng hoặc thắc mắc của bạn..." required></textarea>
-                                </div>
+                            <div class="ios-input-box ios-textarea-box">
+                                <textarea id="fbMessage" rows="3" placeholder="Nhập quy cách in, kích thước, số lượng hoặc thắc mắc của bạn..." required></textarea>
                             </div>
                         </div>
 
-                        <div class="neon-wrapper full-width-btn mt-10">
-                            <div class="neon-ring"></div>
-                            <button type="submit" class="ios-submit-btn btn-red">
-                                GỬI PHẢN HỒI QUA EMAIL
-                            </button>
-                        </div>
+                        <button type="submit" class="ios-submit-btn btn-dark mt-10">
+                            Gửi phản hồi qua Email
+                        </button>
                     </form>
                 </div>
 
             </div>
 
-            <!-- Chân trang Copyright -->
             <div class="footer-bottom">
-                <p>© 2026 In Tam Tân. All rights reserved. Design By Quyết</p>
+                <p>© 2026 In Tam Tân (intamtan.net). All rights reserved. Design By Quyết</p>
             </div>
         </div>
     </footer>
 
-    <!-- NÚT TRỜ VỀ ĐẦU TRANG - GÓC TRÁI -->
+    <!-- NÚT TRỞ VỀ ĐẦU TRANG - GÓC TRÁI -->
     <div class="float-top-left-container">
-        <div class="neon-wrapper">
-            <div class="neon-ring"></div>
-            <button id="backToTopBtn" class="float-top-left" title="Trở về đầu trang">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-            </button>
-        </div>
+        <button id="backToTopBtn" class="float-top-left" title="Trở về đầu trang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
     </div>
 
     <!-- FLOATING CONTACTS - GÓC PHẢI -->
     <div class="floating-contacts">
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="https://zalo.me/0904370010" target="_blank" class="float-btn float-zalo" data-tooltip="Chat Zalo Tam Tân">
-                <svg width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M24 4C12.95 4 4 11.83 4 21.48C4 26.68 6.84 31.33 11.31 34.5L9.36 41.87C9.17 42.59 9.87 43.19 10.54 42.86L18.8 38.75C20.46 39.27 22.2 39.54 24 39.54C35.05 39.54 44 31.71 44 22.06C44 12.41 35.05 4 24 4Z" fill="#0068FF"/></svg>
-            </a>
-        </div>
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/" target="_blank" class="float-btn float-fb" data-tooltip="Ghé thăm Fanpage">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-        </div>
-        <div class="neon-wrapper float-btn-wrapper">
-            <div class="neon-ring"></div>
-            <a href="tel:0904370010" class="float-btn float-phone" data-tooltip="Gọi Hotline 0904.370.010">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            </a>
-        </div>
+        <a href="https://zalo.me/0904370010" target="_blank" class="float-btn float-zalo" title="Chat Zalo Tam Tân">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M24 4C12.95 4 4 11.83 4 21.48C4 26.68 6.84 31.33 11.31 34.5L9.36 41.87C9.17 42.59 9.87 43.19 10.54 42.86L18.8 38.75C20.46 39.27 22.2 39.54 24 39.54C35.05 39.54 44 31.71 44 22.06C44 12.41 35.05 4 24 4Z" fill="#0068FF"/></svg>
+        </a>
+        <a href="https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/" target="_blank" class="float-btn float-fb" title="Ghé thăm Fanpage">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="tel:0904370010" class="float-btn float-phone" title="Gọi Hotline 0904.370.010">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </a>
     </div>
 
     <!-- MODAL REVIEW CHI TIẾT SẢN PHẨM / DỊCH VỤ IN -->
     <div class="modal-overlay" id="productDetailModal">
-        <div class="neon-wrapper modal-neon-box detail-modal-wrapper always-active">
-            <div class="neon-ring"></div>
-            
+        <div class="modal-glass-box detail-modal-wrapper">
             <div class="ios-modal product-detail-card">
                 <div class="close-ios" id="closeDetailModal">✕</div>
 
@@ -802,35 +823,34 @@
                 </div>
 
                 <div class="detail-info-col">
-                    <div class="detail-badge">✨ CHI TIẾT DỊCH VỤ IN</div>
-                    <h2 id="detailTitle">Giá Cuốn Tam Tân</h2>
-                    <p id="detailDesc" class="detail-description">
-                        Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp.
-                    </p>
+                    <div>
+                        <div class="detail-badge">CHI TIẾT DỊCH VỤ IN</div>
+                        <h2 id="detailTitle">Giá Cuốn Tam Tân</h2>
+                        <p id="detailDesc" class="detail-description">
+                            Khung nhôm hợp kim chắc chắn, dễ dàng cuốn gọn khi di chuyển, dùng hiển thị poster sự kiện, hội thảo chuyên nghiệp.
+                        </p>
 
-                    <div class="detail-specs">
-                        <div class="spec-item">
-                            <span class="spec-label">Chất liệu:</span>
-                            <span id="specMaterial" class="spec-val">Nhôm hợp kim cao cấp / Decal PP</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Kích thước:</span>
-                            <span id="specSize" class="spec-val">60x160cm / 80x200cm</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Thời gian:</span>
-                            <span id="specTime" class="spec-val">Lấy ngay trong ngày</span>
+                        <div class="detail-specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Chất liệu:</span>
+                                <span id="specMaterial" class="spec-val">Nhôm hợp kim cao cấp / Decal PP</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Kích thước:</span>
+                                <span id="specSize" class="spec-val">60x160cm / 80x200cm</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Thời gian:</span>
+                                <span id="specTime" class="spec-val">Lấy ngay trong ngày</span>
+                            </div>
                         </div>
                     </div>
 
                     <div class="detail-footer">
-                        <div class="brand-tag">🖨️ In Tam Tân</div>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <a id="detailOrderBtn" href="https://zalo.me/0904370010" target="_blank" class="ios-submit-btn btn-blue detail-btn">
-                                Đặt In Ngay
-                            </a>
-                        </div>
+                        <div class="brand-tag">In Tam Tân • Đê La Thành</div>
+                        <a id="detailOrderBtn" href="https://zalo.me/0904370010" target="_blank" class="ios-submit-btn btn-dark detail-btn">
+                            Đặt In Qua Zalo
+                        </a>
                     </div>
                 </div>
             </div>
@@ -849,9 +869,7 @@
 
     <!-- MODAL TÀI KHOẢN DUAL-PANEL -->
     <div class="modal-overlay" id="authModal">
-        <div class="neon-wrapper modal-neon-box always-active">
-            <div class="neon-ring"></div>
-            
+        <div class="modal-glass-box">
             <div class="ios-modal auth-dual-container" id="authDualContainer">
                 <div class="close-ios" id="closeAuthModal">✕</div>
 
@@ -862,59 +880,44 @@
                         <p>Hệ thống hóa đơn nội bộ Tam Tân</p>
                     </div>
 
-                    <div class="neon-wrapper full-width-btn mb-12">
-                        <div class="neon-ring"></div>
-                        <a href="hoadonintamtan.html" class="ios-submit-btn btn-green">
-                            🧾 TRA CỨU HOÁ ĐƠN TAM TÂN
-                        </a>
-                    </div>
+                    <a href="hoadonintamtan.html" class="ios-submit-btn btn-green mb-12">
+                        🧾 Tra Cứu Hoá Đơn Tam Tân
+                    </a>
 
                     <form id="authLoginForm" onsubmit="return false;">
                         <div class="form-group-ios">
                             <label>Email tài khoản</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="authEmail" placeholder="name@domain.com" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="authEmail" placeholder="name@domain.com" required autocomplete="off">
                             </div>
                         </div>
 
                         <div class="form-group-ios">
                             <label>Mật khẩu</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="password" id="authPassword" placeholder="••••••••" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="password" id="authPassword" placeholder="••••••••" required autocomplete="off">
                             </div>
                         </div>
 
                         <div class="auth-options">
                             <label class="remember-me">
                                 <input type="checkbox" id="rememberMe">
-                                <span>Remember me</span>
+                                <span>Ghi nhớ tôi</span>
                             </label>
-                            <a href="#" id="forgotPasswordBtn" class="forgot-link">Quên Mật Khẩu?</a>
+                            <a href="#" id="forgotPasswordBtn" class="forgot-link">Quên mật khẩu?</a>
                         </div>
 
-                        <div class="neon-wrapper full-width-btn mb-12">
-                            <div class="neon-ring"></div>
-                            <button type="submit" id="submitAuthBtn" class="ios-submit-btn btn-blue">
-                                Đăng Nhập
-                            </button>
-                        </div>
+                        <button type="submit" id="submitAuthBtn" class="ios-submit-btn btn-dark mb-12">
+                            Đăng Nhập
+                        </button>
                     </form>
 
                     <div class="divider"><span>Hoặc đăng nhập nhanh</span></div>
 
-                    <div class="neon-wrapper full-width-btn">
-                        <div class="neon-ring"></div>
-                        <button class="ios-submit-btn btn-white" id="googleAuthBtn">
-                            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-                            Tiếp tục với Google
-                        </button>
-                    </div>
+                    <button class="ios-submit-btn btn-white" id="googleAuthBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                        Tiếp tục với Google
+                    </button>
 
                     <div class="switch-mobile-view">
                         Chưa có tài khoản? <a href="#" id="switchToRegisterMobile">Đăng ký ngay</a>
@@ -931,50 +934,35 @@
                     <form id="authRegisterForm" onsubmit="return false;">
                         <div class="form-group-ios">
                             <label>Họ và Tên</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="text" id="regName" placeholder="intamtan" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="text" id="regName" placeholder="intamtan" required autocomplete="off">
                             </div>
                         </div>
 
                         <div class="form-group-ios">
                             <label>Số Zalo</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="tel" id="regPhone" placeholder="09xxxxxxx" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="tel" id="regPhone" placeholder="09xxxxxxx" required autocomplete="off">
                             </div>
                         </div>
 
                         <div class="form-group-ios">
                             <label>Email đăng ký</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="email" id="regEmail" placeholder="abc@gmail.com" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="email" id="regEmail" placeholder="abc@gmail.com" required autocomplete="off">
                             </div>
                         </div>
 
                         <div class="form-group-ios">
                             <label>Mật khẩu</label>
-                            <div class="neon-wrapper neon-input-wrapper">
-                                <div class="neon-ring"></div>
-                                <div class="ios-input-box">
-                                    <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required autocomplete="off">
-                                </div>
+                            <div class="ios-input-box">
+                                <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required autocomplete="off">
                             </div>
                         </div>
 
-                        <div class="neon-wrapper full-width-btn mt-10">
-                            <div class="neon-ring"></div>
-                            <button type="submit" id="submitRegBtn" class="ios-submit-btn btn-blue">
-                                Đăng Ký
-                            </button>
-                        </div>
+                        <button type="submit" id="submitRegBtn" class="ios-submit-btn btn-dark mt-10">
+                            Đăng Ký
+                        </button>
                     </form>
 
                     <div class="switch-mobile-view">
@@ -986,102 +974,54 @@
                     <div class="auth-overlay-panel overlay-left">
                         <h2>Đã có tài khoản?</h2>
                         <p>Đăng nhập để kiểm tra tình trạng xuất hóa đơn đỏ của bạn.</p>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <button class="ios-submit-btn btn-outline" id="switchToLogin">Đăng Nhập</button>
-                        </div>
+                        <button class="ios-submit-btn btn-outline-light" id="switchToLogin">Đăng Nhập</button>
                     </div>
 
                     <div class="auth-overlay-panel overlay-right">
                         <h2>Tạo tài khoản mới?</h2>
                         <p>Đăng ký tài khoản để dễ dàng đặt in và tra cứu lịch sử hóa đơn.</p>
-                        <div class="neon-wrapper">
-                            <div class="neon-ring"></div>
-                            <button class="ios-submit-btn btn-outline" id="switchToRegister">Đăng Ký</button>
-                        </div>
+                        <button class="ios-submit-btn btn-outline-light" id="switchToRegister">Đăng Ký</button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 
-<!-- POPUP THÔNG BÁO CHUẨN SEO (CÓ DATA-NOSNIPPET) -->
-<div id="tt-wrapper-all" data-nosnippet>
-    <div class="tt-modal-neon-box">
-        <div class="tt-card">
-            <div class="tt-card-header">
-                <div class="tt-header-title">In Tam Tân</div>
-                <div style="font-size: 13px; opacity: 0.9;">Địa chỉ (Trụ sở chính) 10/5/360 La Thành,TP.HN:| In Ấn Chất Lượng Cao Hàng Đầu</div>
-            </div>
-    
-            <div class="tt-card-body">
-                <div class="tt-section-title">🕒 Giờ làm việc</div>
-                <div class="tt-info-grid">
-                    <div class="tt-row"><span>Sáng</span> <strong class="tt-time-glow">08:00 - 12:00</strong></div>
-                    <div class="tt-row"><span>Chiều</span> <strong class="tt-time-glow">14:00 - 19:00</strong></div>
-                    <div class="tt-row"><span>Tối</span> <strong class="tt-time-glow">20:00 - 22:00</strong></div>
-                    <div style="font-size: 12px; color: var(--text-muted, #888); margin-top: 8px; font-style: italic;">* Thứ 7, CN nghỉ làm việc tối</div>
+    <!-- POPUP THÔNG BÁO CHUẨN SEO (CÓ DATA-NOSNIPPET) -->
+    <div id="tt-wrapper-all" data-nosnippet>
+        <div class="tt-modal-glass-box">
+            <div class="tt-card">
+                <div class="tt-card-header">
+                    <div class="tt-header-title">In Tam Tân</div>
+                    <div class="tt-header-sub">Trụ sở chính: Số 10, ngách 5, ngõ 360 Đê La Thành, Hà Nội</div>
                 </div>
-    
-                <div class="tt-section-title">⚡ Hỗ trợ đặt in nhanh</div>
-                <div class="tt-highlight-box">
-                    <p style="margin: 0; font-size: 14px;">Nhận in nhanh lấy ngay trong ngày tại xưởng</p>
-                    <p style="margin: 5px 0 0 0; font-size: 14px;">Hotline/Zalo: <strong style="color: #34c759;">0904.370.010</strong></p>
-                </div>
-    
-                <div style="margin-top: 25px;">
-                    <a href="https://zalo.me/g/akhfmt053" target="_blank" class="tt-btn-zalo">
-                        <img src="img/zalo2.png" width="22" height="22" style="margin-right: 12px; border-radius: 4px;" alt="Zalo">
-                        Tham gia Nhóm Zalo Báo Giá
-                    </a>
-                    <button id="tt-close-action" class="tt-btn-close">Đóng thông báo</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-    (function() {
-        var wrapper = document.getElementById('tt-wrapper-all');
-        var closeBtn = document.getElementById('tt-close-action');
         
-        function showPopup() {
-            if (wrapper && !sessionStorage.getItem('tt_popup_closed')) {
-                wrapper.style.display = 'flex';
-                setTimeout(function() {
-                    wrapper.classList.add('active-popup');
-                }, 10);
-            }
-        }
-
-        function hidePopup() {
-            if (wrapper) {
-                sessionStorage.setItem('tt_popup_closed', 'true');
-                wrapper.classList.remove('active-popup');
-                setTimeout(function() {
-                    wrapper.style.display = 'none';
-                }, 300);
-            }
-        }
-
-        if (closeBtn) {
-            closeBtn.onclick = hidePopup;
-        }
-
-        if (wrapper) {
-            wrapper.onclick = function(e) {
-                if (e.target.id === 'tt-wrapper-all') {
-                    hidePopup();
-                }
-            };
-        }
-
-        // Hiện sau 2.5 giây để Googlebot đọc xong trang chủ trước
-        setTimeout(showPopup, 2500);
-    })();
-</script>
+                <div class="tt-card-body">
+                    <div class="tt-section-title">🕒 Giờ làm việc</div>
+                    <div class="tt-info-grid">
+                        <div class="tt-row"><span>Sáng</span> <strong class="tt-time-glow">08:00 - 12:00</strong></div>
+                        <div class="tt-row"><span>Chiều</span> <strong class="tt-time-glow">14:00 - 19:00</strong></div>
+                        <div class="tt-row"><span>Tối</span> <strong class="tt-time-glow">20:00 - 22:00</strong></div>
+                        <div class="tt-note">* Thứ 7, CN nghỉ làm việc tối</div>
+                    </div>
+        
+                    <div class="tt-section-title">⚡ Hỗ trợ đặt in nhanh</div>
+                    <div class="tt-highlight-box">
+                        <p>Nhận in nhanh lấy ngay trong ngày tại xưởng</p>
+                        <p>Hotline/Zalo: <strong class="tt-hotline">0904.370.010</strong></p>
+                    </div>
+        
+                    <div style="margin-top: 20px;">
+                        <a href="https://zalo.me/g/akhfmt053" target="_blank" class="tt-btn-zalo">
+                            <img src="img/zalo2.png" width="20" height="20" style="margin-right: 10px; border-radius: 4px;" alt="Zalo" onerror="this.style.display='none'">
+                            Tham gia Nhóm Zalo Báo Giá
+                        </a>
+                        <button id="tt-close-action" class="tt-btn-close">Đóng thông báo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Script Firebase Compat -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
