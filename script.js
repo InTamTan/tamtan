@@ -374,6 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
     
             try {
+                emailjs.init("DZIF7NMoonp_glgr8");
                 await emailjs.send("service_7d00hsc", "template_8msvnwl", templateParams, "DZIF7NMoonp_glgr8");
                 alert("✅ Cảm ơn bạn! Yêu cầu báo giá và phản hồi đã được gửi thành công đến In Tam Tân.");
                 feedbackForm.reset();
