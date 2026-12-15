@@ -44,111 +44,121 @@
     </script>
 
 
+<!-- 1. Tách riêng WebSite ở cấp cao nhất để Google đọc thẳng Site Name -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
+  "@type": "WebSite",
+  "@id": "https://intamtan.net/#website",
+  "url": "https://intamtan.net/",
+  "name": "In Tam Tân",
+  "alternateName": ["Tam Tân", "Công Ty TNHH Tam Tân"],
+  "publisher": {
+    "@id": "https://intamtan.net/#business"
+  },
+  "inLanguage": "vi-VN"
+}
+</script>
+
+<!-- 2. LocalBusiness gắn chặt mã số thuế và ngày thành lập để tách bạch với intamtan.com -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://intamtan.net/#business",
+  "name": "In Tam Tân",
+  "legalName": "Công Ty TNHH Tam Tân",
+  "taxID": "0104437468",
+  "foundingDate": "2010-02-05",
+  "url": "https://intamtan.net/",
+  "logo": "https://intamtan.net/images/logo-192.png",
+  "image": "https://intamtan.net/images/logo-192.png",
+  "description": "Công Ty TNHH Tam Tân (In Tam Tân) chuyên cung cấp dịch vụ in UV, in Offset, in Decal PP, Standee, Card Visit và gia công sau in tại Hà Nội.",
+  "telephone": "+84904370010",
+  "email": "intamtan.net@gmail.com",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 10, ngách 5, ngõ 360 Đê La Thành",
+    "addressLocality": "Đống Đa",
+    "addressRegion": "Hà Nội",
+    "postalCode": "100000",
+    "addressCountry": "VN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 21.022933,
+    "longitude": 105.823365
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Hà Nội"
+  },
+  "sameAs": [
+    "https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/",
+    "https://zalo.me/0904370010"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+84904370010",
+    "email": "intamtan.net@gmail.com",
+    "contactType": "customer service",
+    "availableLanguage": "Vietnamese"
+  },
+  "openingHoursSpecification": [
     {
-      "@type": "LocalBusiness",
-      "@id": "https://intamtan.net/#business",
-      "name": "In Tam Tân",
-      "legalName": "Công Ty TNHH Tam Tân",
-      "url": "https://intamtan.net/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://intamtan.net/images/logo-192.png?v=3"
-      },
-      "image": "https://intamtan.net/images/logo-192.png?v=3",
-      "description": "In Tam Tân chuyên cung cấp dịch vụ in UV, in Offset, in Decal PP, Standee, Card Visit và gia công sau in tại Hà Nội.",
-      "telephone": "+84904370010",
-      "email": "intamtan.net@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Số 10, ngách 5, ngõ 360 Đê La Thành",
-        "addressLocality": "Đống Đa",
-        "addressRegion": "Hà Nội",
-        "addressCountry": "VN"
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Hà Nội"
-      },
-      "sameAs": [
-        "https://www.facebook.com/people/Tam-T%C3%A2n/pfbid0LH7CfFkQY1qFcGN2MNiKVdncYYRv7hfg1mVUJZF1rzezJEdjAkXVdCo1fa4TpwdLl/"
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday"
       ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+84904370010",
-        "email": "intamtan.net@gmail.com",
-        "contactType": "customer service",
-        "availableLanguage": "Vietnamese"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "https://schema.org/Monday",
-            "https://schema.org/Tuesday",
-            "https://schema.org/Wednesday",
-            "https://schema.org/Thursday",
-            "https://schema.org/Friday"
-          ],
-          "opens": "08:00",
-          "closes": "12:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "https://schema.org/Monday",
-            "https://schema.org/Tuesday",
-            "https://schema.org/Wednesday",
-            "https://schema.org/Thursday",
-            "https://schema.org/Friday"
-          ],
-          "opens": "14:00",
-          "closes": "19:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "https://schema.org/Monday",
-            "https://schema.org/Tuesday",
-            "https://schema.org/Wednesday",
-            "https://schema.org/Thursday",
-            "https://schema.org/Friday"
-          ],
-          "opens": "20:00",
-          "closes": "22:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "https://schema.org/Saturday",
-            "https://schema.org/Sunday"
-          ],
-          "opens": "08:00",
-          "closes": "12:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "https://schema.org/Saturday",
-            "https://schema.org/Sunday"
-          ],
-          "opens": "14:00",
-          "closes": "19:00"
-        }
-      ]
+      "opens": "08:00",
+      "closes": "12:00"
     },
     {
-      "@type": "WebSite",
-      "@id": "https://intamtan.net/#website",
-      "url": "https://intamtan.net/",
-      "name": "In Tam Tân",
-      "publisher": {
-        "@id": "https://intamtan.net/#business"
-      },
-      "inLanguage": "vi-VN"
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday"
+      ],
+      "opens": "14:00",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday"
+      ],
+      "opens": "20:00",
+      "closes": "22:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday"
+      ],
+      "opens": "08:00",
+      "closes": "12:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday"
+      ],
+      "opens": "14:00",
+      "closes": "19:00"
     }
   ]
 }
